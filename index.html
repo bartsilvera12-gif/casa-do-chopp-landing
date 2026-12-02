@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1C1511;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#B87525;text-decoration:none}
+a:hover{color:#242424}
+input,select,textarea,button{font-family:inherit}
+nav span,header button{white-space:nowrap}
+@keyframes heroZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+  [data-rev]{animation:reveal .75s cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  [data-rev-2]{animation:reveal .75s cubic-bezier(.2,.7,.3,1) .08s both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+@keyframes calA{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+@keyframes calB{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="background:#1C1511;overflow-x:hidden;padding-bottom:{{ pagePadBottom }}">
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:60;border-bottom:1px solid;border-color:{{ headerBorder }};background-color:{{ headerBg }}">
+  <div style="max-width:1400px;margin:0 auto;padding:0 clamp(16px,3vw,36px);height:74px;display:flex;align-items:center;gap:28px">
+    <div onClick="{{ goTop }}" style="display:flex;align-items:center;gap:11px;cursor:pointer;flex:0 0 auto">
+      <img src="assets/logo-casa-do-chopp.png" alt="Casa do Chopp" style="width:48px;height:48px;object-fit:contain;display:block">
+      <div style="line-height:1">
+        <div style="font:700 20px/1 'Barlow Condensed',sans-serif;letter-spacing:.07em;color:#F7F0E3;text-transform:uppercase">Casa do Chopp</div>
+        <div style="font:500 8.5px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:rgba(247,240,227,.7);text-transform:uppercase">Ciudad del Este · PY</div>
+      </div>
+    </div>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:30px;margin-left:auto">
+        <span onClick="{{ goTop }}" style="font:600 12.5px/1 Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;color:#F7F0E3">Inicio</span>
+        <span onClick="{{ goChopp }}" style="font:600 12.5px/1 Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;color:#F7F0E3">Barriles</span>
+        <span onClick="{{ goChoperas }}" style="font:600 12.5px/1 Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;color:#F7F0E3">Choperas</span>
+        <span onClick="{{ goComo }}" style="font:600 12.5px/1 Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;color:#F7F0E3">Cómo funciona</span>
+        <span onClick="{{ goContacto }}" style="font:600 12.5px/1 Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;color:#F7F0E3">Contacto</span>
+        <button onClick="{{ goReservar }}" style="border:0;background:#F6BC35;color:#242424;font:700 11.5px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:15px 22px;cursor:pointer;transition:transform .18s ease,filter .18s ease" style-hover="filter:brightness(1.07);transform:translateY(-1px)">Reservá tu chopera</button>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ isMobile }}">
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+        <button onClick="{{ toggleMenu }}" aria-label="Menú" style="width:46px;height:46px;border:1px solid rgba(247,240,227,.32);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer">
+          <span style="display:block;width:19px;height:2px;background:#F7F0E3"></span>
+          <span style="display:block;width:19px;height:2px;background:#F7F0E3"></span>
+          <span style="display:block;width:19px;height:2px;background:#F7F0E3"></span>
+        </button>
+      </div>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}">
+    <div style="background:#1C1511;padding:6px 22px 26px;display:flex;flex-direction:column;animation:fadeUp .28s ease both">
+      <span onClick="{{ goChopp }}" style="padding:16px 0;border-top:1px solid rgba(247,240,227,.14);color:#F7F0E3;font:600 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Barriles</span>
+      <span onClick="{{ goChoperas }}" style="padding:16px 0;border-top:1px solid rgba(247,240,227,.14);color:#F7F0E3;font:600 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Choperas</span>
+      <span onClick="{{ goComo }}" style="padding:16px 0;border-top:1px solid rgba(247,240,227,.14);color:#F7F0E3;font:600 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Cómo funciona</span>
+      <span onClick="{{ goReservar }}" style="padding:16px 0;border-top:1px solid rgba(247,240,227,.14);color:#F6BC35;font:600 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Reservar</span>
+      <span onClick="{{ goContacto }}" style="padding:16px 0;border-top:1px solid rgba(247,240,227,.14);border-bottom:1px solid rgba(247,240,227,.14);color:#F7F0E3;font:600 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Contacto</span>
+    </div>
+  </sc-if>
+</header>
+
+<sc-if value="{{ heroOverlay }}" hint-placeholder-val="{{ true }}">
+<section style="position:relative;height:{{ heroH }};min-height:420px;overflow:hidden;background:#17120c">
+  <div style="position:absolute;inset:0;background-image:url(assets/hero-desktop.jpg);background-size:cover;background-position:62% 50%;animation:heroZoom 2.6s cubic-bezier(.2,.7,.3,1) both"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(96deg,rgba(23,16,10,.9) 0%,rgba(23,16,10,.56) 40%,rgba(23,16,10,.04) 64%,rgba(74,43,27,.32) 100%)"></div>
+  <div style="position:absolute;right:clamp(20px,4vw,44px);bottom:18px;font:500 9px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:rgba(247,240,227,.66);text-transform:uppercase">Imagen de referencia</div>
+  <div style="position:absolute;left:0;top:0;bottom:0;width:{{ heroTextW }};display:flex;flex-direction:column;justify-content:center;padding:{{ heroTextPad }}">
+    <div style="max-width:1400px;width:100%">
+      <div style="display:flex;align-items:center;gap:12px;animation:fadeUp .8s ease .1s both">
+        <span style="width:34px;height:2px;background:#F6BC35;display:block"></span>
+        <span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.26em;color:#F6BC35;text-transform:uppercase">Ciudad del Este · Paraguay</span>
+      </div>
+      <h1 style="margin:22px 0 0;font:700 clamp(54px,7.4vw,130px)/0.86 'Barlow Condensed',sans-serif;letter-spacing:-0.01em;text-transform:uppercase;color:#FFF9EF;animation:fadeUp .9s cubic-bezier(.2,.7,.3,1) .22s both">El chopp<br>se<span style="color:#F6BC35"> comparte.</span></h1>
+      <p style="margin:20px 0 0;font:400 italic clamp(18px,1.7vw,26px)/1.3 'DM Serif Display',Georgia,serif;color:rgba(247,240,227,.9);animation:fadeUp .9s ease .38s both">Nosotros llevamos la chopera.</p>
+      <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp .9s ease .5s both">
+        <button onClick="{{ goReservar }}" style="border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:21px 32px;cursor:pointer;white-space:nowrap;transition:transform .18s ease,filter .18s ease" style-hover="filter:brightness(1.07);transform:translateY(-2px)">Reservá para tu evento</button>
+        <button onClick="{{ goChopp }}" style="background:transparent;color:#F7F0E3;border:1px solid rgba(247,240,227,.4);font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:21px 32px;cursor:pointer;white-space:nowrap;transition:background .2s ease,border-color .2s ease" style-hover="background:rgba(247,240,227,.12);border-color:#F7F0E3">Ver nuestros barriles</button>
+      </div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ heroStacked }}">
+<section style="position:relative;min-height:calc(100svh - 147px);display:flex;flex-direction:column;overflow:hidden;background:#17120c">
+  <div style="position:relative;flex:1 1 auto;min-height:calc(74px + max(210px,30svh));overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:url(assets/hero-mobile.jpg);background-size:cover;background-position:50% 45%;animation:heroZoom 2.4s cubic-bezier(.2,.7,.3,1) both"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,16,10,.78) 0%,rgba(23,16,10,.08) 46%,rgba(28,21,17,1) 100%)"></div>
+  </div>
+  <div style="position:relative;flex:0 0 auto;padding:4px 20px 26px">
+    <div style="display:flex;align-items:center;gap:10px;animation:fadeUp .8s ease .1s both">
+      <span style="width:26px;height:2px;background:#F6BC35;display:block"></span>
+      <span style="font:500 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#F6BC35;text-transform:uppercase">Ciudad del Este · PY</span>
+    </div>
+    <h1 style="margin:16px 0 0;font:700 clamp(44px,13vw,70px)/0.88 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#FFF9EF;animation:fadeUp .9s cubic-bezier(.2,.7,.3,1) .2s both">El chopp se<span style="color:#F6BC35"> comparte.</span></h1>
+    <p style="margin:12px 0 0;font:400 italic 20px/1.3 'DM Serif Display',Georgia,serif;color:rgba(247,240,227,.88);animation:fadeUp .9s ease .34s both">Nosotros llevamos la chopera.</p>
+    <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;animation:fadeUp .9s ease .46s both">
+      <button onClick="{{ goReservar }}" style="border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:20px;cursor:pointer">Reservá para tu evento</button>
+      <button onClick="{{ goChopp }}" style="background:transparent;color:#F7F0E3;border:1px solid rgba(247,240,227,.4);font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:19px;cursor:pointer">Ver nuestros barriles</button>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<section style="background:#1C1511;padding:clamp(44px,6vw,84px) clamp(16px,3vw,36px)">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:clamp(18px,2.5vw,30px)">
+      <h2 data-rev style="margin:0;font:400 clamp(30px,4.6vw,62px)/1 'DM Serif Display',Georgia,serif;color:#FFF9EF">El chopp en cada momento.</h2>
+      <span style="font:500 9.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:rgba(247,240,227,.66);text-transform:uppercase">Imágenes de referencia</span>
+    </div>
+
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div data-rev style="display:grid;grid-template-columns:1.25fr 1fr 1fr 1.1fr;grid-template-rows:260px 150px 200px;gap:8px">
+        <div style="grid-row:span 2;position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/hero-mobile.jpg);background-size:cover;background-position:50% 45%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.045)"></div>
+        </div>
+        <div style="grid-column:span 2;position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/evento-brindis.jpg);background-size:cover;background-position:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.045)"></div>
+        </div>
+        <div style="background:#F6BC35;display:flex;align-items:center;padding:26px">
+          <span style="font:700 clamp(22px,2.1vw,32px)/0.98 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#242424">Bien frío.<br>Bien servido.</span>
+        </div>
+        <div style="position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/espuma.jpg);background-size:cover;background-position:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.045)"></div>
+        </div>
+        <div style="position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/canillas.jpg);background-size:cover;background-position:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.045)"></div>
+        </div>
+        <div style="position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/evento-asado.jpg);background-size:cover;background-position:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.045)"></div>
+        </div>
+        <div style="grid-column:span 2;position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/barril-50.jpg);background-size:cover;background-position:50% 55%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.045)"></div>
+        </div>
+        <div style="border:1px solid rgba(247,240,227,.22);display:flex;align-items:center;padding:24px">
+          <span style="font:400 clamp(20px,1.8vw,28px)/1.1 'DM Serif Display',Georgia,serif;color:#FFF9EF">El chopp<br><span style="color:#F6BC35">se comparte.</span></span>
+        </div>
+        <div style="position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/evento-picnic.jpg);background-size:cover;background-position:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.045)"></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMobile }}">
+      <div data-rev style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:132px;gap:7px">
+        <div style="grid-column:span 2;grid-row:span 2;position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/hero-mobile.jpg);background-size:cover;background-position:50% 45%"></div>
+        </div>
+        <div style="background:#F6BC35;display:flex;align-items:center;padding:16px">
+          <span style="font:700 20px/0.98 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#242424">Bien frío.<br>Bien servido.</span>
+        </div>
+        <div style="position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/espuma.jpg);background-size:cover;background-position:50% 50%"></div>
+        </div>
+        <div style="grid-column:span 2;position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/evento-brindis.jpg);background-size:cover;background-position:50% 50%"></div>
+        </div>
+        <div style="position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/canillas.jpg);background-size:cover;background-position:50% 50%"></div>
+        </div>
+        <div style="position:relative;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/barril-50.jpg);background-size:cover;background-position:50% 55%"></div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<section id="chopp" style="position:relative;background:#F7F0E3;padding:clamp(52px,7vw,100px) clamp(20px,4vw,44px);overflow:hidden">
+  <div style="position:relative;max-width:1180px;margin:0 auto">
+    <div style="text-align:center">
+      <span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#4A2B1B;text-transform:uppercase">Casa do Chopp</span>
+      <h2 data-rev style="margin:16px 0 0;font:400 clamp(38px,6vw,76px)/0.96 'DM Serif Display',Georgia,serif;color:#242424">Elegí tu chopp.</h2>
+      <p style="margin:12px auto 0;max-width:40ch;font:400 clamp(15px,1.5vw,17px)/1.6 Manrope,sans-serif;color:rgba(36,36,36,.78)">Encontrá el barril para tu próxima celebración.</p>
+      <div style="margin:22px auto 0;display:flex;align-items:center;justify-content:center;gap:10px">
+        <span style="width:60px;height:1px;background:rgba(74,43,27,.35);display:block"></span>
+        <span style="width:6px;height:6px;background:#B87525;transform:rotate(45deg);display:block"></span>
+        <span style="width:60px;height:1px;background:rgba(74,43,27,.35);display:block"></span>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:clamp(22px,3vw,40px)">
+      <sc-for list="{{ catalog }}" as="p" hint-placeholder-count="3">
+        <article data-rev style="display:grid;grid-template-columns:{{ p.cols }};gap:clamp(16px,3vw,40px);align-items:center;padding-bottom:clamp(22px,3vw,38px);border-bottom:1px solid rgba(74,43,27,.26)">
+          <div style="order:{{ p.photoOrder }};position:relative;height:{{ p.photoH }};overflow:hidden;background:#241c16">
+            <div style="position:absolute;inset:0;background-image:url({{ p.photo }});background-size:cover;background-position:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.04)"></div>
+            <div style="position:absolute;left:0;top:0;background:#F6BC35;color:#242424;font:700 10px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 13px">{{ p.cap }}</div>
+          </div>
+          <div style="order:{{ p.textOrder }}">
+            <span style="font:500 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#4A2B1B;text-transform:uppercase">{{ p.brand }}</span>
+            <h3 style="margin:12px 0 0;font:700 clamp(32px,4vw,56px)/0.92 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.005em;color:#242424">{{ p.line }}</h3>
+            <p style="margin:10px 0 0;font:400 italic clamp(16px,1.6vw,20px)/1.4 'DM Serif Display',Georgia,serif;color:rgba(36,36,36,.76)">Barril de {{ p.cap }}</p>
+            <sc-if value="{{ showPrices }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(74,43,27,.26);font:800 clamp(28px,3.2vw,42px)/1 Manrope,sans-serif;letter-spacing:-0.035em;color:#242424">{{ p.priceFmt }}</div>
+            </sc-if>
+            <div style="margin-top:20px;display:flex;gap:9px;flex-wrap:wrap">
+              <button onClick="{{ p.reserve }}" style="border:0;background:#242424;color:#F6BC35;font:700 11.5px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:18px 26px;cursor:pointer;white-space:nowrap;transition:background .22s ease" style-hover="background:#B87525;color:#FFF9EF">Reservar</button>
+              <button onClick="{{ p.ask }}" style="background:transparent;border:1px solid rgba(36,36,36,.3);color:#242424;font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.06em;padding:17px 20px;cursor:pointer;white-space:nowrap;transition:border-color .22s ease,background .22s" style-hover="border-color:#242424;background:rgba(246,188,53,.22)">Consultar fecha</button>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <p style="margin:20px 0 0;font:400 12.5px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.8);max-width:70ch">Precios de barril según el flyer vigente. Las fotografías son imágenes de referencia, no fotografías de producto propias. El alquiler de la máquina chopera y la entrega se confirman al responder tu solicitud.</p>
+  </div>
+</section>
+
+<section id="choperas" style="background:#241812;padding:clamp(52px,7vw,100px) clamp(20px,4vw,44px)">
+  <div style="max-width:1300px;margin:0 auto;display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:{{ macCols }};align-items:center">
+    <div data-rev style="order:{{ macPhotoOrder }};position:relative;height:{{ macMainH }};overflow:hidden;background:#17120c">
+      <div style="position:absolute;inset:0;background-image:url(assets/dispensador.jpg);background-size:cover;background-position:50% 50%;transition:transform .9s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.035)"></div>
+      <div style="position:absolute;left:0;bottom:0;background:#F6BC35;color:#242424;font:700 10px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:11px 14px">Equipo en servicio</div>
+      <div style="position:absolute;right:12px;top:12px;font:500 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:rgba(247,240,227,.68);text-transform:uppercase">Imagen de referencia</div>
+    </div>
+    <div data-rev-2 style="order:{{ macTextOrder }}">
+      <span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.26em;color:#F6BC35;text-transform:uppercase">Alquiler de equipos</span>
+      <h2 data-rev style="margin:16px 0 0;font:700 clamp(34px,4.8vw,66px)/0.9 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#FFF9EF;max-width:12ch">La chopera hace la diferencia.</h2>
+      <p style="margin:16px 0 0;max-width:40ch;font:400 italic clamp(16px,1.6vw,21px)/1.45 'DM Serif Display',Georgia,serif;color:rgba(247,240,227,.78)">Consultá por nuestros equipos disponibles para la fecha de tu evento.</p>
+      <div style="margin-top:24px;border-top:1px solid rgba(247,240,227,.26)">
+        <sc-for list="{{ machineFacts }}" as="f" hint-placeholder-count="3">
+          <div style="display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(247,240,227,.16)">
+            <span style="flex:0 0 118px;font:500 9.5px/1.7 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,240,227,.68)">{{ f.k }}</span>
+            <span style="font:600 14px/1.5 Manrope,sans-serif;color:#F7F0E3">{{ f.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <button onClick="{{ goReservar }}" style="margin-top:26px;border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:20px 30px;cursor:pointer;transition:filter .2s ease,transform .18s ease" style-hover="filter:brightness(1.07);transform:translateY(-2px)">Consultar disponibilidad</button>
+      <div style="margin-top:20px;font:400 12.5px/1.6 Manrope,sans-serif;color:rgba(247,240,227,.7);max-width:48ch">Las fichas de cada equipo se publican desde el administrador cuando el inventario esté confirmado. {{ machineNote }}</div>
+    </div>
+  </div>
+</section>
+
+<section id="como" style="position:relative;background-color:#F7F0E3;background-image:url(assets/fondo-vintage.png);background-position:center;background-size:100% 100%;background-repeat:no-repeat;padding:clamp(52px,7vw,100px) clamp(20px,4vw,44px);overflow:hidden">
+  <div style="position:relative;max-width:1180px;margin:0 auto">
+    <div style="text-align:center">
+      <span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#4A2B1B;text-transform:uppercase">Cómo funciona</span>
+      <h2 data-rev style="margin:16px 0 0;font:400 clamp(34px,5.4vw,70px)/0.96 'DM Serif Display',Georgia,serif;color:#242424">Del barril a tu evento.</h2>
+      <p style="margin:10px 0 0;font:400 italic clamp(16px,1.6vw,20px)/1.4 'DM Serif Display',Georgia,serif;color:rgba(36,36,36,.76)">Así de fácil es disfrutar tu chopp.</p>
+    </div>
+
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div data-rev style="margin-top:46px;display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:34px;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:30px;text-align:right">
+          <sc-for list="{{ stepsLeft }}" as="s" hint-placeholder-count="2">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px">
+                <span style="font:700 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#242424">{{ s.title }}</span>
+                <span style="width:7px;height:7px;background:#B87525;transform:rotate(45deg);display:block;flex:0 0 auto"></span>
+              </div>
+              <p style="margin:7px 0 0;font:400 13.5px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.78)">{{ s.text }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <div style="position:relative;height:420px;overflow:hidden;background:#241c16">
+          <div style="position:absolute;inset:0;background-image:url(assets/barril-30.jpg);background-size:cover;background-position:50% 50%"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(180deg,rgba(23,16,10,0),rgba(23,16,10,.85));font:500 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:rgba(247,240,227,.72);text-transform:uppercase;text-align:center">Imagen de referencia</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:30px">
+          <sc-for list="{{ stepsRight }}" as="s" hint-placeholder-count="2">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:7px;height:7px;background:#B87525;transform:rotate(45deg);display:block;flex:0 0 auto"></span>
+                <span style="font:700 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#242424">{{ s.title }}</span>
+              </div>
+              <p style="margin:7px 0 0;font:400 13.5px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.78)">{{ s.text }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMobile }}">
+      <div style="margin-top:28px;position:relative;height:230px;overflow:hidden;background:#241c16">
+        <div style="position:absolute;inset:0;background-image:url(assets/barril-30.jpg);background-size:cover;background-position:50% 50%"></div>
+      </div>
+      <div data-rev style="margin-top:22px;display:flex;flex-direction:column">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(74,43,27,.24)">
+            <span style="flex:0 0 auto;width:7px;height:7px;margin-top:6px;background:#B87525;transform:rotate(45deg);display:block"></span>
+            <div>
+              <div style="font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#242424">{{ s.title }}</div>
+              <p style="margin:6px 0 0;font:400 13.5px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.78)">{{ s.text }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<section id="reservar" style="background:#FFF9EF;padding:clamp(52px,7vw,100px) clamp(20px,4vw,44px)">
+  <div style="max-width:1000px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:1px solid rgba(74,43,27,.3);padding-bottom:18px">
+      <div>
+        <span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#4A2B1B;text-transform:uppercase">Reservá tu chopp</span>
+        <h2 data-rev style="margin:14px 0 0;font:400 clamp(34px,5.2vw,68px)/0.94 'DM Serif Display',Georgia,serif;color:#242424">¿Ya tenés fecha?</h2>
+        <p style="margin:8px 0 0;font:400 clamp(14px,1.5vw,17px)/1.5 Manrope,sans-serif;color:rgba(36,36,36,.78)">Prepará tu pedido y consultá disponibilidad.</p>
+      </div>
+      <sc-if value="{{ demoMode }}" hint-placeholder-val="{{ true }}">
+        <span style="display:inline-block;font:500 9.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#8F4F12;text-transform:uppercase;border:1px solid rgba(143,79,18,.5);padding:8px 10px">Modo demostración</span>
+      </sc-if>
+    </div>
+
+    <div style="margin-top:24px;display:flex;gap:5px;flex-wrap:wrap">
+      <sc-for list="{{ stepper }}" as="st" hint-placeholder-count="6">
+        <div style="flex:1 1 92px;min-width:68px">
+          <div style="height:4px;background:{{ st.bar }}"></div>
+          <div style="margin-top:9px;font:700 10px/1.3 Manrope,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:{{ st.ink }}">{{ st.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div data-rev style="margin-top:26px;background:#F7F0E3;border:1px solid rgba(74,43,27,.24);padding:clamp(20px,3.4vw,40px)">
+
+      <sc-if value="{{ at1 }}" hint-placeholder-val="{{ true }}">
+        <div style="animation:fadeUp .35s ease both">
+          <h3 style="margin:0;font:700 27px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#242424">Elegí tu chopp</h3>
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ catalog }}" as="p" hint-placeholder-count="3">
+              <div style="background:#FFF9EF;border:2px solid;border-color:{{ p.rowBorder }};padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;transition:border-color .2s ease">
+                <div style="width:52px;height:60px;flex:0 0 auto;background-image:url({{ p.photo }});background-size:cover;background-position:50% 50%"></div>
+                <div style="flex:1 1 150px;min-width:0">
+                  <div style="font:700 21px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#242424">{{ p.brand }} {{ p.line }}</div>
+                  <div style="margin-top:4px;font:400 12.5px/1.4 Manrope,sans-serif;color:rgba(36,36,36,.76)">{{ p.cap }} · {{ p.priceFmt }}</div>
+                </div>
+                <div style="display:flex;align-items:center;border:1px solid rgba(36,36,36,.22);flex:0 0 auto">
+                  <button onClick="{{ p.dec }}" aria-label="Quitar" style="width:48px;height:48px;border:0;background:transparent;font:600 20px/1 Manrope,sans-serif;cursor:pointer;color:#242424">–</button>
+                  <div style="width:42px;text-align:center;font:800 17px/1 Manrope,sans-serif;color:#242424">{{ p.qty }}</div>
+                  <button onClick="{{ p.inc }}" aria-label="Agregar" style="width:48px;height:48px;border:0;background:#F6BC35;font:600 20px/1 Manrope,sans-serif;cursor:pointer;color:#242424">+</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(74,43,27,.3);padding-top:14px">
+            <span style="font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(36,36,36,.78)">Subtotal barriles</span>
+            <span style="font:800 26px/1 Manrope,sans-serif;letter-spacing:-0.03em;color:#242424">{{ subtotalFmt }}</span>
+          </div>
+          <p style="margin:9px 0 0;font:400 12px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.78)">Las combinaciones de barriles se confirman según disponibilidad.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ at2 }}">
+        <div style="animation:fadeUp .35s ease both">
+          <h3 style="margin:0;font:700 27px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#242424">Fecha y horario</h3>
+          <div style="margin-top:18px;display:grid;gap:14px;grid-template-columns:{{ calCols }}">
+            <div style="background:#FFF9EF;border:1px solid rgba(74,43,27,.24);padding:16px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <button onClick="{{ prevMonth }}" aria-label="Mes anterior" style="width:40px;height:40px;border:1px solid rgba(36,36,36,.2);background:transparent;cursor:pointer;font:600 16px/1 Manrope,sans-serif;color:#242424;opacity:{{ prevMonthOpacity }}">‹</button>
+                <div style="font:700 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#242424">{{ monthLabel }}</div>
+                <button onClick="{{ nextMonth }}" aria-label="Mes siguiente" style="width:40px;height:40px;border:1px solid rgba(36,36,36,.2);background:transparent;cursor:pointer;font:600 16px/1 Manrope,sans-serif;color:#242424">›</button>
+              </div>
+              <div style="margin-top:14px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+                <div style="text-align:center;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.1em;color:rgba(36,36,36,.68);padding:6px 0">L</div>
+                <div style="text-align:center;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.1em;color:rgba(36,36,36,.68);padding:6px 0">M</div>
+                <div style="text-align:center;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.1em;color:rgba(36,36,36,.68);padding:6px 0">M</div>
+                <div style="text-align:center;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.1em;color:rgba(36,36,36,.68);padding:6px 0">J</div>
+                <div style="text-align:center;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.1em;color:rgba(36,36,36,.68);padding:6px 0">V</div>
+                <div style="text-align:center;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.1em;color:rgba(36,36,36,.68);padding:6px 0">S</div>
+                <div style="text-align:center;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.1em;color:rgba(36,36,36,.68);padding:6px 0">D</div>
+              </div>
+              <div style="margin-top:2px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;animation:{{ calAnim }}">
+                <sc-for list="{{ calCells }}" as="d" hint-placeholder-count="35">
+                  <sc-if value="{{ d.blank }}">
+                    <div style="height:44px"></div>
+                  </sc-if>
+                  <sc-if value="{{ d.day }}">
+                    <button onClick="{{ d.pick }}" disabled="{{ d.past }}" style="height:44px;border:1px solid;border-color:{{ d.border }};background:{{ d.bg }};color:{{ d.ink }};font:700 14px/1 Manrope,sans-serif;cursor:{{ d.cursor }};transition:background .18s ease,border-color .18s ease">{{ d.label }}</button>
+                  </sc-if>
+                </sc-for>
+              </div>
+              <div style="margin-top:12px;font:500 10.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(36,36,36,.72)">{{ dateSummary }}</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div>
+                <span style="display:block;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(36,36,36,.76);margin-bottom:8px">Hora de entrega</span>
+                <div style="display:flex;flex-wrap:wrap;gap:7px">
+                  <sc-for list="{{ timeChips }}" as="t" hint-placeholder-count="6">
+                    <button onClick="{{ t.pick }}" style="border:1px solid;border-color:{{ t.border }};background:{{ t.bg }};color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.04em;padding:14px 15px;cursor:pointer;transition:background .18s ease,border-color .18s ease">{{ t.label }}</button>
+                  </sc-for>
+                </div>
+                <input type="time" value="{{ time }}" onChange="{{ setTime }}" style="margin-top:9px;width:100%;height:50px;padding:0 14px;border:1px solid rgba(36,36,36,.26);background:#FFF9EF;font:600 15px/1 Manrope,sans-serif;color:#242424">
+              </div>
+              <label style="display:block">
+                <span style="display:block;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(36,36,36,.76);margin-bottom:8px">Dirección del evento</span>
+                <input type="text" placeholder="Barrio, calle y referencia" value="{{ address }}" onChange="{{ setAddress }}" style="width:100%;height:56px;padding:0 14px;border:1px solid rgba(36,36,36,.26);background:#FFF9EF;font:500 16px/1 Manrope,sans-serif;color:#242424">
+              </label>
+              <label style="display:block">
+                <span style="display:block;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(36,36,36,.76);margin-bottom:8px">Duración prevista <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></span>
+                <input type="text" placeholder="Ej. sábado 18:00 a domingo mediodía" value="{{ duration }}" onChange="{{ setDuration }}" style="width:100%;height:56px;padding:0 14px;border:1px solid rgba(36,36,36,.26);background:#FFF9EF;font:500 16px/1 Manrope,sans-serif;color:#242424">
+              </label>
+              <p style="margin:0;font:400 12.5px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.78);border-left:3px solid #F6BC35;padding-left:12px">El calendario sirve para <strong>solicitar</strong> una fecha. La disponibilidad real se verifica en el ERP antes de confirmar.</p>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ at3 }}">
+        <div style="animation:fadeUp .35s ease both">
+          <h3 style="margin:0;font:700 27px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#242424">Máquina chopera</h3>
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:9px">
+            <div onClick="{{ wantMachineYes }}" style="cursor:pointer;background:#FFF9EF;border:2px solid;border-color:{{ machYesBorder }};padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s ease">
+              <div style="width:20px;height:20px;border-radius:50%;flex:0 0 auto;margin-top:2px;border:2px solid #242424;background:{{ machYesDot }}"></div>
+              <div>
+                <div style="font:700 15px/1.2 Manrope,sans-serif;color:#242424">Sí, necesito una máquina chopera</div>
+                <div style="margin-top:5px;font:400 13px/1.55 Manrope,sans-serif;color:rgba(36,36,36,.78)">El equipo asigna internamente el equipo disponible para tu horario. {{ machinePriceNote }}</div>
+              </div>
+            </div>
+            <div onClick="{{ wantMachineNo }}" style="cursor:pointer;background:#FFF9EF;border:2px solid;border-color:{{ machNoBorder }};padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s ease">
+              <div style="width:20px;height:20px;border-radius:50%;flex:0 0 auto;margin-top:2px;border:2px solid #242424;background:{{ machNoDot }}"></div>
+              <div>
+                <div style="font:700 15px/1.2 Manrope,sans-serif;color:#242424">No, solo los barriles</div>
+                <div style="margin-top:5px;font:400 13px/1.55 Manrope,sans-serif;color:rgba(36,36,36,.78)">Ya contás con equipo propio para servir.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ at4 }}">
+        <div style="animation:fadeUp .35s ease both">
+          <h3 style="margin:0;font:700 27px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#242424">Tus datos</h3>
+          <div style="margin-top:18px;display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+            <label style="display:block">
+              <span style="display:block;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(36,36,36,.76);margin-bottom:8px">Nombre y apellido</span>
+              <input type="text" value="{{ name }}" onChange="{{ setName }}" style="width:100%;height:56px;padding:0 14px;border:1px solid rgba(36,36,36,.26);background:#FFF9EF;font:500 16px/1 Manrope,sans-serif;color:#242424">
+            </label>
+            <label style="display:block">
+              <span style="display:block;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(36,36,36,.76);margin-bottom:8px">WhatsApp</span>
+              <input type="tel" placeholder="09xx xxx xxx" value="{{ phone }}" onChange="{{ setPhone }}" style="width:100%;height:56px;padding:0 14px;border:1px solid rgba(36,36,36,.26);background:#FFF9EF;font:500 16px/1 Manrope,sans-serif;color:#242424">
+            </label>
+            <label style="display:block;grid-column:1/-1">
+              <span style="display:block;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(36,36,36,.76);margin-bottom:8px">Indicaciones adicionales <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></span>
+              <textarea rows="3" onChange="{{ setNotes }}" value="{{ notes }}" style="width:100%;padding:13px 14px;border:1px solid rgba(36,36,36,.26);background:#FFF9EF;font:500 15px/1.5 Manrope,sans-serif;resize:vertical;color:#242424"></textarea>
+            </label>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ at5 }}">
+        <div style="animation:fadeUp .35s ease both">
+          <h3 style="margin:0;font:700 27px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#242424">Resumen de tu solicitud</h3>
+          <div style="margin-top:18px;background:#FFF9EF;border:1px solid rgba(74,43,27,.24)">
+            <sc-for list="{{ chosen }}" as="c" hint-placeholder-count="2">
+              <div style="display:flex;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid rgba(74,43,27,.14)">
+                <span style="font:600 14px/1.4 Manrope,sans-serif;color:#242424">{{ c.label }}</span>
+                <span style="font:800 14px/1.4 Manrope,sans-serif;white-space:nowrap;color:#242424">{{ c.amount }}</span>
+              </div>
+            </sc-for>
+            <sc-for list="{{ summaryRows }}" as="r" hint-placeholder-count="4">
+              <div style="display:flex;justify-content:space-between;gap:14px;padding:12px 18px;border-bottom:1px solid rgba(74,43,27,.1)">
+                <span style="font:500 10.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(36,36,36,.78)">{{ r.k }}</span>
+                <span style="font:500 14px/1.4 Manrope,sans-serif;text-align:right;color:#242424">{{ r.v }}</span>
+              </div>
+            </sc-for>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:18px;background:#F6BC35">
+              <span style="font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#242424">Subtotal barriles</span>
+              <span style="font:800 26px/1 Manrope,sans-serif;letter-spacing:-0.03em;color:#242424">{{ subtotalFmt }}</span>
+            </div>
+          </div>
+          <p style="margin:13px 0 0;font:700 13px/1.6 Manrope,sans-serif;color:#8F4F12">Importe final sujeto a confirmación.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ at6 }}">
+        <div style="text-align:center;padding:clamp(12px,3vw,32px) 0;animation:fadeUp .4s ease both">
+          <div style="width:64px;height:64px;background:#F6BC35;margin:0 auto;display:flex;align-items:center;justify-content:center;font:700 30px/1 'Barlow Condensed',sans-serif;color:#242424;transform:rotate(45deg)"><span style="transform:rotate(-45deg);display:block">✓</span></div>
+          <h3 style="margin:22px 0 0;font:400 clamp(30px,4.4vw,48px)/1 'DM Serif Display',Georgia,serif;color:#242424">¡Recibimos tu solicitud!</h3>
+          <div style="margin:16px auto 0;display:inline-block;border:2px solid #242424;padding:12px 22px;font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#242424">{{ code }}</div>
+          <p style="margin:18px auto 0;max-width:46ch;font:400 15px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.72)">Nuestro equipo verificará la disponibilidad y se comunicará contigo para confirmar los detalles.</p>
+          <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a href="{{ waLink }}" target="_blank" rel="noopener" style="background:#242424;color:#F6BC35;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:20px 28px;display:inline-block">Consultar por WhatsApp</a>
+            <button onClick="{{ restart }}" style="background:transparent;border:1px solid rgba(36,36,36,.3);color:#242424;font:600 12.5px/1 Manrope,sans-serif;letter-spacing:.07em;padding:19px 26px;cursor:pointer">Nueva solicitud</button>
+          </div>
+          <sc-if value="{{ demoMode }}" hint-placeholder-val="{{ true }}">
+            <p style="margin:22px auto 0;max-width:52ch;font:500 11px/1.6 ui-monospace,Menlo,monospace;color:rgba(36,36,36,.72)">Demostración: esta solicitud se guardó solo en esta sesión del navegador. No fue persistida ni enviada al ERP.</p>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:26px;padding-top:18px;border-top:1px solid rgba(74,43,27,.26);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+          <button onClick="{{ prev }}" disabled="{{ noPrev }}" style="background:transparent;border:1px solid rgba(36,36,36,.28);color:#242424;font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:18px 24px;cursor:pointer;opacity:{{ prevOpacity }}">Atrás</button>
+          <button onClick="{{ next }}" style="border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:19px 34px;cursor:pointer;transition:filter .2s ease" style-hover="filter:brightness(1.07)">{{ nextLabel }}</button>
+        </div>
+        <sc-if value="{{ hasError }}">
+          <div style="margin-top:12px;font:700 12.5px/1.5 Manrope,sans-serif;color:#8F4F12">{{ error }}</div>
+        </sc-if>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<section style="background:#FFF9EF;padding:clamp(44px,6vw,88px) clamp(20px,4vw,44px)">
+  <div style="max-width:920px;margin:0 auto">
+    <h2 style="margin:0 0 18px;font:400 clamp(30px,4.4vw,56px)/0.98 'DM Serif Display',Georgia,serif;color:#242424">Preguntas frecuentes</h2>
+    <div data-rev style="border-top:1px solid rgba(74,43,27,.35)">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+        <div style="border-bottom:1px solid rgba(74,43,27,.22)">
+          <button onClick="{{ f.toggle }}" style="width:100%;background:transparent;border:0;padding:20px 0;display:flex;gap:18px;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;color:#242424">
+            <span style="font:700 clamp(16px,1.9vw,21px)/1.25 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em">{{ f.q }}</span>
+            <span style="font:400 24px/1 Manrope,sans-serif;flex:0 0 auto;color:#4A2B1B">{{ f.sign }}</span>
+          </button>
+          <sc-if value="{{ f.open }}">
+            <p style="margin:0;padding:0 0 22px;max-width:62ch;font:400 15px/1.65 Manrope,sans-serif;color:rgba(36,36,36,.72);animation:fadeUp .3s ease both">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="background:#F7F0E3;padding:clamp(44px,6vw,88px) clamp(20px,4vw,44px)">
+  <div style="max-width:1180px;margin:0 auto;display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start">
+    <div>
+      <span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.26em;color:#4A2B1B;text-transform:uppercase">Contacto</span>
+      <h2 data-rev style="margin:14px 0 0;font:400 clamp(28px,4vw,52px)/0.98 'DM Serif Display',Georgia,serif;color:#242424;max-width:14ch">Hablemos de tu evento</h2>
+      <div data-rev style="margin-top:22px;display:flex;flex-direction:column">
+        <div style="display:flex;gap:16px;border-top:1px solid rgba(74,43,27,.24);padding:13px 0">
+          <span style="flex:0 0 108px;font:500 10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(36,36,36,.72)">WhatsApp</span>
+          <span style="font:800 17px/1.4 Manrope,sans-serif;color:#242424">{{ whatsappDisplay }}</span>
+        </div>
+        <div style="display:flex;gap:16px;border-top:1px solid rgba(74,43,27,.24);padding:13px 0">
+          <span style="flex:0 0 108px;font:500 10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(36,36,36,.72)">Ciudad</span>
+          <span style="font:500 15px/1.5 Manrope,sans-serif;color:#242424">Ciudad del Este, Paraguay</span>
+        </div>
+        <div style="display:flex;gap:16px;border-top:1px solid rgba(74,43,27,.24);padding:13px 0">
+          <span style="flex:0 0 108px;font:500 10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(36,36,36,.72)">Dirección</span>
+          <span style="font:500 14px/1.5 Manrope,sans-serif;color:rgba(36,36,36,.78)">Pendiente de confirmación</span>
+        </div>
+        <div style="display:flex;gap:16px;border-top:1px solid rgba(74,43,27,.24);border-bottom:1px solid rgba(74,43,27,.24);padding:13px 0">
+          <span style="flex:0 0 108px;font:500 10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(36,36,36,.72)">Redes</span>
+          <span style="font:500 14px/1.5 Manrope,sans-serif;color:rgba(36,36,36,.78)">Pendiente de confirmación</span>
+        </div>
+      </div>
+      <a href="{{ waPlain }}" target="_blank" rel="noopener" style="margin-top:22px;display:inline-block;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:20px 30px">Escribir por WhatsApp</a>
+    </div>
+    <div data-rev-2 style="background:#FFF9EF;border:1px solid rgba(74,43,27,.24);padding:clamp(22px,3vw,34px)">
+      <h3 style="margin:0;font:700 23px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#242424">Consulta rápida</h3>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:11px">
+        <input type="text" placeholder="Nombre" style="width:100%;height:54px;padding:0 14px;border:1px solid rgba(36,36,36,.24);background:#F7F0E3;font:500 15px/1 Manrope,sans-serif;color:#242424">
+        <input type="tel" placeholder="WhatsApp" style="width:100%;height:54px;padding:0 14px;border:1px solid rgba(36,36,36,.24);background:#F7F0E3;font:500 15px/1 Manrope,sans-serif;color:#242424">
+        <textarea rows="4" placeholder="Contanos sobre tu evento" style="width:100%;padding:13px 14px;border:1px solid rgba(36,36,36,.24);background:#F7F0E3;font:500 15px/1.5 Manrope,sans-serif;resize:vertical;color:#242424"></textarea>
+        <button onClick="{{ goReservar }}" style="border:0;background:#242424;color:#F7F0E3;font:700 12px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:18px;cursor:pointer;transition:background .2s" style-hover="background:#B87525">Enviar consulta</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="position:relative;background:#1C1511;overflow:hidden">
+  <div style="position:absolute;inset:0;opacity:.3;background-image:url(assets/espuma.jpg);background-size:cover;background-position:50% 50%"></div>
+  <div style="position:relative;max-width:1180px;margin:0 auto;padding:clamp(38px,5vw,66px) clamp(20px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+    <h2 data-rev style="margin:0;font:700 clamp(30px,5vw,66px)/0.92 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#FFF9EF">Que no falte <span style="color:#F6BC35">chopp.</span></h2>
+    <button onClick="{{ goReservar }}" style="border:0;background:#F6BC35;color:#242424;font:700 13px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:21px 34px;cursor:pointer;flex:0 0 auto;transition:transform .18s ease,filter .18s" style-hover="filter:brightness(1.07);transform:translateY(-2px)">Reservar ahora</button>
+  </div>
+</section>
+
+<footer style="background:#141010;color:rgba(247,240,227,.7);padding:clamp(34px,5vw,56px) clamp(20px,4vw,44px) {{ footerPadBottom }}">
+  <div style="max-width:1180px;margin:0 auto;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+    <div>
+      <img src="assets/logo-casa-do-chopp.png" alt="Casa do Chopp" style="width:76px;height:76px;object-fit:contain;display:block">
+      <div style="margin-top:12px;font:700 20px/1 'Barlow Condensed',sans-serif;letter-spacing:.07em;color:#F7F0E3;text-transform:uppercase">Casa do Chopp</div>
+      <div style="margin-top:7px;font:400 13px/1.7 Manrope,sans-serif">Ciudad del Este, Paraguay<br>WhatsApp {{ whatsappDisplay }}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <span style="font:500 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,240,227,.66)">Navegación</span>
+      <span onClick="{{ goChopp }}" style="font:500 13.5px/1 Manrope,sans-serif;cursor:pointer;color:rgba(247,240,227,.72)">Barriles</span>
+      <span onClick="{{ goChoperas }}" style="font:500 13.5px/1 Manrope,sans-serif;cursor:pointer;color:rgba(247,240,227,.72)">Choperas</span>
+      <span onClick="{{ goReservar }}" style="font:500 13.5px/1 Manrope,sans-serif;cursor:pointer;color:rgba(247,240,227,.72)">Reservar</span>
+      <span onClick="{{ goContacto }}" style="font:500 13.5px/1 Manrope,sans-serif;cursor:pointer;color:rgba(247,240,227,.72)">Contacto</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <span style="font:500 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,240,227,.66)">Legales</span>
+      <span style="font:500 13.5px/1 Manrope,sans-serif;color:rgba(247,240,227,.72)">Políticas de privacidad</span>
+    </div>
+  </div>
+  <div style="max-width:1180px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(247,240,227,.12);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font:400 11.5px/1.6 Manrope,sans-serif;color:rgba(247,240,227,.66)">
+    <span>© 2026 Casa do Chopp</span>
+    <span>Desarrollado por Neura</span>
+  </div>
+</footer>
+
+<sc-if value="{{ isMobile }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:70;background:#1C1511;border-top:1px solid rgba(247,240,227,.16);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:9px">
+    <a href="{{ waPlain }}" target="_blank" rel="noopener" style="flex:0 0 auto;width:56px;height:52px;border:1px solid rgba(247,240,227,.3);display:flex;align-items:center;justify-content:center;font:700 10px/1 Manrope,sans-serif;letter-spacing:.08em;color:#F7F0E3">WA</a>
+    <button onClick="{{ goReservar }}" style="flex:1;border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;height:52px">Reservá tu chopera</button>
+  </div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;0981 000 666&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;showPrices&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comercial&quot;},&quot;demoMode&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comercial&quot;},&quot;machineRentalPrice&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;oculto&quot;,&quot;sujeto a confirmación&quot;],&quot;default&quot;:&quot;oculto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Comercial&quot;}}">
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const CAT = [
+  { id: 'o30', brand: 'Munich', line: 'Original', cap: '30 litros', price: 350000, photo: 'assets/barril-30.jpg' },
+  { id: 'o50', brand: 'Munich', line: 'Original', cap: '50 litros', price: 550000, photo: 'assets/barril-50.jpg' },
+  { id: 'u30', brand: 'Munich', line: 'Ultra', cap: '30 litros', price: 400000, photo: 'assets/barril-ultra.jpg' }
+];
+const STEPS = [
+  { title: 'Elegí tu chopp', text: 'Seleccioná el barril y la cantidad.' },
+  { title: 'Indicá tu fecha', text: 'Contanos cuándo es tu evento.' },
+  { title: 'Coordinamos', text: 'Verificamos disponibilidad y detalles.' },
+  { title: 'Disfrutá', text: 'Recibí tu pedido según lo acordado.' }
+];
+const FAQ = [
+  { q: '¿Cómo solicito una chopera para mi evento?', a: 'Completá el formulario de reserva con tus barriles, la fecha y tus datos. Recibís un número de solicitud y el equipo te contacta por WhatsApp para confirmar la disponibilidad.' },
+  { q: '¿Con cuánta anticipación conviene reservar?', a: 'La anticipación recomendada todavía no está definida. Consultanos por WhatsApp para tu fecha puntual.' },
+  { q: '¿Qué tamaños de barriles ofrecen?', a: 'Barriles de 30 y 50 litros: Munich Original 30 L, Munich Original 50 L y Munich Ultra 30 L.' },
+  { q: '¿La entrega está incluida?', a: 'Las condiciones de entrega y sus costos se confirman al responder cada solicitud.' },
+  { q: '¿Cómo funciona la devolución?', a: 'Los horarios y condiciones de devolución se acuerdan junto con la confirmación del pedido.' },
+  { q: '¿Qué medios de pago aceptan?', a: 'Los medios de pago se informan al confirmar la solicitud. Consultanos por WhatsApp.' }
+];
+
+class Component extends DCLogic {
+  state = {
+    scrolled: false, menu: false, w: 1440, h: 900,
+    step: 1, qty: { o30: 0, o50: 0, u30: 0 },
+    date: '', time: '', address: '', duration: '',
+    machine: true, name: '', phone: '', notes: '',
+    code: null, faq: null, error: '', seq: 125, calOffset: 0, calDir: 0
+  };
+
+  componentDidMount() {
+    this._scrolled = false;
+    this.onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const sc = y > 40;
+      if (sc !== this._scrolled) { this._scrolled = sc; this.setState({ scrolled: sc }); }
+    };
+    this.onResize = () => this.setState({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    this.setState({ w: window.innerWidth, h: window.innerHeight });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+  }
+
+  fmt(n) { return 'Gs. ' + n.toLocaleString('de-DE'); }
+  go(id) {
+    this.setState({ menu: false });
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 66, behavior: 'smooth' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  subtotal() { return CAT.reduce((s, p) => s + p.price * (this.state.qty[p.id] || 0), 0); }
+  totalKegs() { return CAT.reduce((s, p) => s + (this.state.qty[p.id] || 0), 0); }
+
+  monthStart() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth() + this.state.calOffset, 1); }
+  monthLabel() { const d = this.monthStart(); return MESES[d.getMonth()] + ' ' + d.getFullYear(); }
+  iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  prettyDate(isoStr) { const p = isoStr.split('-'); return p[2] + ' de ' + MESES[Number(p[1]) - 1] + ' de ' + p[0]; }
+  calCells() {
+    const base = this.monthStart();
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const lead = (base.getDay() + 6) % 7;
+    const total = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ blank: true, day: false });
+    for (let n = 1; n <= total; n++) {
+      const d = new Date(base.getFullYear(), base.getMonth(), n);
+      const isoStr = this.iso(d);
+      const past = d < today;
+      const sel = this.state.date === isoStr;
+      cells.push({
+        blank: false, day: true, label: String(n), past, sel,
+        bg: sel ? '#F6BC35' : past ? 'rgba(36,36,36,.05)' : '#FFF9EF',
+        border: sel ? '#242424' : 'rgba(74,43,27,.2)',
+        ink: past ? 'rgba(36,36,36,.3)' : '#242424',
+        cursor: past ? 'not-allowed' : 'pointer',
+        pick: () => { if (!past) this.setState({ date: isoStr, error: '' }); }
+      });
+    }
+    return cells;
+  }
+
+  next = () => {
+    const s = this.state;
+    if (s.step === 1 && this.totalKegs() === 0) return this.setState({ error: 'Elegí al menos un barril para continuar.' });
+    if (s.step === 2 && (!s.date || !s.address)) return this.setState({ error: 'Indicá la fecha y la dirección del evento.' });
+    if (s.step === 4 && (!s.name || !s.phone)) return this.setState({ error: 'Necesitamos tu nombre y tu WhatsApp.' });
+    if (s.step === 5) return this.submit();
+    this.setState({ step: s.step + 1, error: '' });
+  };
+  prev = () => { if (this.state.step > 1) this.setState({ step: this.state.step - 1, error: '' }); };
+  submit = () => {
+    const s = this.state;
+    this.setState({ code: 'CDC-' + String(s.seq).padStart(6, '0'), step: 6, seq: s.seq + 1, error: '' });
+  };
+  restart = () => this.setState({ step: 1, qty: { o30: 0, o50: 0, u30: 0 }, date: '', time: '', address: '', duration: '', name: '', phone: '', notes: '', code: null, error: '' });
+
+  waNumber() { return (this.props.whatsapp || '0981 000 666').replace(/\D/g, '').replace(/^0/, '595'); }
+  waText() {
+    const s = this.state;
+    if (!s.code) return 'Hola Casa do Chopp, quiero consultar por chopp para mi evento.';
+    const items = CAT.filter(p => s.qty[p.id] > 0).map(p => s.qty[p.id] + 'x ' + p.brand + ' ' + p.line + ' ' + p.cap).join(', ');
+    return 'Hola Casa do Chopp. Mi solicitud ' + s.code + ': ' + items + '. Fecha: ' + (s.date ? this.prettyDate(s.date) : '-') + ' ' + (s.time || '') + '. Dirección: ' + (s.address || '-') + '. Chopera: ' + (s.machine ? 'sí' : 'no') + '.';
+  }
+
+  renderVals() {
+    const s = this.state, P = this.props;
+    const desktop = s.w >= 1060;
+    const heroOverlay = desktop || s.h < 700;
+    const showPrices = P.showPrices !== false;
+    const demoMode = P.demoMode !== false;
+    const stepLabels = ['Chopp', 'Fecha', 'Chopera', 'Datos', 'Resumen', 'Listo'];
+    const machinePriceNote = P.machineRentalPrice === 'sujeto a confirmación'
+      ? 'Precio del alquiler sujeto a confirmación.'
+      : 'Las condiciones del alquiler se informan al responder tu consulta.';
+
+    return {
+      isDesktop: desktop, isMobile: !desktop, menuOpen: s.menu,
+      heroOverlay, heroStacked: !heroOverlay,
+      heroH: desktop ? 'min(100svh,980px)' : 'calc(100svh - 73px)',
+      heroTextW: desktop ? 'min(58%,760px)' : '100%',
+      heroTextPad: desktop ? '0 0 0 clamp(20px,4vw,44px)' : '0 20px',
+      headerBg: s.scrolled ? '#1C1511' : 'rgba(28,21,17,.62)',
+      headerBorder: s.scrolled ? 'rgba(247,240,227,.14)' : 'rgba(247,240,227,0)',
+      pagePadBottom: desktop ? '0px' : '73px',
+      footerPadBottom: 'clamp(28px,3vw,40px)',
+      macCols: desktop ? '1.15fr 1fr' : '1fr',
+      macPhotoOrder: 1, macTextOrder: 2,
+      macMainH: desktop ? '480px' : '280px',
+      calCols: desktop ? '1.05fr 1fr' : '1fr',
+      setHeroVideo: el => {
+        if (!el || el._wired) return;
+        el._wired = true; el.muted = true; el.defaultMuted = true; el.loop = true; el.volume = 0;
+        const kick = () => { const p = el.play(); if (p && p.catch) p.catch(() => {}); };
+        kick();
+        el.addEventListener('loadeddata', kick);
+        el.addEventListener('canplay', kick);
+        el.addEventListener('pause', () => { if (!el.ended) kick(); });
+      },
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      goTop: () => this.go('__top'), goChopp: () => this.go('chopp'), goChoperas: () => this.go('choperas'),
+      goComo: () => this.go('como'), goReservar: () => this.go('reservar'), goContacto: () => this.go('contacto'),
+      showPrices, demoMode, machineNote: machinePriceNote, machinePriceNote,
+      steps: STEPS, stepsLeft: STEPS.slice(0, 2), stepsRight: STEPS.slice(2),
+      machineFacts: [
+        { k: 'Servicio', v: 'Alquiler para eventos' },
+        { k: 'Asignación', v: 'Interna, según tu horario' },
+        { k: 'Disponibilidad', v: 'Se confirma por solicitud' }
+      ],
+      catalog: CAT.map((p, i) => ({
+        ...p, priceFmt: this.fmt(p.price), qty: s.qty[p.id],
+        cols: desktop ? (i % 2 === 0 ? '1.15fr 1fr' : '1fr 1.15fr') : '1fr',
+        photoOrder: desktop && i % 2 === 1 ? 2 : 1,
+        textOrder: desktop && i % 2 === 1 ? 1 : 2,
+        photoH: desktop ? '400px' : '260px',
+        rowBorder: s.qty[p.id] > 0 ? '#F6BC35' : 'rgba(74,43,27,.18)',
+        inc: () => this.setState({ qty: { ...s.qty, [p.id]: s.qty[p.id] + 1 }, error: '' }),
+        dec: () => this.setState({ qty: { ...s.qty, [p.id]: Math.max(0, s.qty[p.id] - 1) } }),
+        reserve: () => { this.setState({ qty: { ...s.qty, [p.id]: Math.max(1, s.qty[p.id]) }, step: 1, error: '' }); this.go('reservar'); },
+        ask: () => { this.setState({ qty: { ...s.qty, [p.id]: Math.max(1, s.qty[p.id]) }, step: 2, error: '' }); this.go('reservar'); }
+      })),
+      stepper: stepLabels.map((l, i) => ({
+        label: l,
+        bar: i + 1 <= s.step ? '#F6BC35' : 'rgba(74,43,27,.2)',
+        ink: i + 1 === s.step ? '#242424' : 'rgba(36,36,36,.72)'
+      })),
+      at1: s.step === 1, at2: s.step === 2, at3: s.step === 3, at4: s.step === 4, at5: s.step === 5, at6: s.step === 6,
+      showNav: s.step < 6, noPrev: s.step === 1, prevOpacity: s.step === 1 ? 0.4 : 1,
+      nextLabel: s.step === 5 ? 'Enviar solicitud' : 'Continuar',
+      next: this.next, prev: this.prev, restart: this.restart,
+      error: s.error, hasError: !!s.error,
+      date: s.date, time: s.time, address: s.address, duration: s.duration,
+      name: s.name, phone: s.phone, notes: s.notes, code: s.code,
+      setDate: e => this.setState({ date: e.target.value, error: '' }),
+      setTime: e => this.setState({ time: e.target.value }),
+      setAddress: e => this.setState({ address: e.target.value, error: '' }),
+      setDuration: e => this.setState({ duration: e.target.value }),
+      setName: e => this.setState({ name: e.target.value, error: '' }),
+      setPhone: e => this.setState({ phone: e.target.value, error: '' }),
+      setNotes: e => this.setState({ notes: e.target.value }),
+      calAnim: s.calDir % 2 === 0 ? 'calA .35s ease both' : 'calB .35s ease both',
+      monthLabel: this.monthLabel(),
+      calCells: this.calCells(),
+      prevMonth: () => { if (s.calOffset > 0) this.setState({ calOffset: s.calOffset - 1, calDir: s.calDir + 1 }); },
+      nextMonth: () => this.setState({ calOffset: s.calOffset + 1, calDir: s.calDir + 1 }),
+      prevMonthOpacity: s.calOffset > 0 ? 1 : 0.35,
+      dateSummary: s.date ? 'Fecha solicitada: ' + this.prettyDate(s.date) : 'Elegí una fecha para tu evento',
+      timeChips: ['10:00', '12:00', '15:00', '17:00', '19:00', '21:00'].map(t => ({
+        label: t,
+        bg: s.time === t ? '#F6BC35' : '#FFF9EF',
+        border: s.time === t ? '#242424' : 'rgba(74,43,27,.22)',
+        pick: () => this.setState({ time: t })
+      })),
+      wantMachineYes: () => this.setState({ machine: true }),
+      wantMachineNo: () => this.setState({ machine: false }),
+      machYesBorder: s.machine ? '#F6BC35' : 'rgba(74,43,27,.18)',
+      machNoBorder: !s.machine ? '#F6BC35' : 'rgba(74,43,27,.18)',
+      machYesDot: s.machine ? '#F6BC35' : 'transparent',
+      machNoDot: !s.machine ? '#F6BC35' : 'transparent',
+      chosen: CAT.filter(p => s.qty[p.id] > 0).map(p => ({
+        label: s.qty[p.id] + ' × ' + p.brand + ' ' + p.line + ' ' + p.cap,
+        amount: this.fmt(p.price * s.qty[p.id])
+      })),
+      subtotalFmt: this.fmt(this.subtotal()),
+      summaryRows: [
+        { k: 'Fecha', v: s.date ? this.prettyDate(s.date) : 'A indicar' },
+        { k: 'Hora de entrega', v: s.time || 'A coordinar' },
+        { k: 'Dirección', v: s.address || '—' },
+        { k: 'Duración', v: s.duration || 'A coordinar' },
+        { k: 'Máquina chopera', v: s.machine ? 'Solicitada · asignación interna' : 'No requerida' },
+        { k: 'Alquiler de chopera', v: P.machineRentalPrice === 'sujeto a confirmación' ? 'Sujeto a confirmación' : 'A consultar con el equipo' },
+        { k: 'Entrega', v: 'Sujeta a confirmación' }
+      ],
+      waLink: 'https://wa.me/' + this.waNumber() + '?text=' + encodeURIComponent(this.waText()),
+      waPlain: 'https://wa.me/' + this.waNumber(),
+      whatsappDisplay: P.whatsapp || '0981 000 666',
+      faqs: FAQ.map((f, i) => ({ ...f, open: s.faq === i, sign: s.faq === i ? '–' : '+', toggle: () => this.setState({ faq: s.faq === i ? null : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
