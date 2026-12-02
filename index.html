@@ -383,11 +383,14 @@ nav span,header button{white-space:nowrap}
                     <div style="height:44px"></div>
                   </sc-if>
                   <sc-if value="{{ d.day }}">
-                    <button onClick="{{ d.pick }}" disabled="{{ d.past }}" style="height:44px;border:1px solid;border-color:{{ d.border }};background:{{ d.bg }};color:{{ d.ink }};font:700 14px/1 Manrope,sans-serif;cursor:{{ d.cursor }};transition:background .18s ease,border-color .18s ease">{{ d.label }}</button>
+                    <button onClick="{{ d.pick }}" disabled="{{ d.off }}" title="{{ d.title }}" style="height:44px;border:1px solid;border-color:{{ d.border }};background:{{ d.bg }};color:{{ d.ink }};font:700 14px/1 Manrope,sans-serif;cursor:{{ d.cursor }};transition:background .18s ease,border-color .18s ease">{{ d.label }}</button>
                   </sc-if>
                 </sc-for>
               </div>
               <div style="margin-top:12px;font:500 10.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(36,36,36,.72)">{{ dateSummary }}</div>
+              <sc-if value="{{ hayLlenos }}">
+                <div style="margin-top:7px;display:flex;align-items:center;gap:7px;font:500 10.5px/1.5 Manrope,sans-serif;color:rgba(143,79,18,.9)"><span style="width:12px;height:12px;background:rgba(182,90,25,.09);border:1px solid rgba(182,90,25,.3);display:inline-block"></span>Sin choperas disponibles</div>
+              </sc-if>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:14px">
@@ -486,7 +489,7 @@ nav span,header button{white-space:nowrap}
           <div style="width:64px;height:64px;background:#F6BC35;margin:0 auto;display:flex;align-items:center;justify-content:center;font:700 30px/1 'Barlow Condensed',sans-serif;color:#242424;transform:rotate(45deg)"><span style="transform:rotate(-45deg);display:block">✓</span></div>
           <h3 style="margin:22px 0 0;font:400 clamp(30px,4.4vw,48px)/1 'DM Serif Display',Georgia,serif;color:#242424">¡Recibimos tu solicitud!</h3>
           <div style="margin:16px auto 0;display:inline-block;border:2px solid #242424;padding:12px 22px;font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#242424">{{ code }}</div>
-          <p style="margin:18px auto 0;max-width:46ch;font:400 15px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.72)">Nuestro equipo verificará la disponibilidad y se comunicará contigo para confirmar los detalles.</p>
+          <p style="margin:18px auto 0;max-width:46ch;font:400 15px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.72)">{{ okMsg }}</p>
           <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
             <a href="{{ waLink }}" target="_blank" rel="noopener" style="background:#242424;color:#F6BC35;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:20px 28px;display:inline-block">Consultar por WhatsApp</a>
             <button onClick="{{ restart }}" style="background:transparent;border:1px solid rgba(36,36,36,.3);color:#242424;font:600 12.5px/1 Manrope,sans-serif;letter-spacing:.07em;padding:19px 26px;cursor:pointer">Nueva solicitud</button>
@@ -500,7 +503,7 @@ nav span,header button{white-space:nowrap}
       <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
         <div style="margin-top:26px;padding-top:18px;border-top:1px solid rgba(74,43,27,.26);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
           <button onClick="{{ prev }}" disabled="{{ noPrev }}" style="background:transparent;border:1px solid rgba(36,36,36,.28);color:#242424;font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:18px 24px;cursor:pointer;opacity:{{ prevOpacity }}">Atrás</button>
-          <button onClick="{{ next }}" style="border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:19px 34px;cursor:pointer;transition:filter .2s ease" style-hover="filter:brightness(1.07)">{{ nextLabel }}</button>
+          <button onClick="{{ next }}" disabled="{{ sending }}" style="border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:19px 34px;cursor:pointer;transition:filter .2s ease" style-hover="filter:brightness(1.07)">{{ nextLabel }}</button>
         </div>
         <sc-if value="{{ hasError }}">
           <div style="margin-top:12px;font:700 12.5px/1.5 Manrope,sans-serif;color:#8F4F12">{{ error }}</div>
@@ -610,6 +613,14 @@ nav span,header button{white-space:nowrap}
 
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;0981 000 666&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;showPrices&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comercial&quot;},&quot;demoMode&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comercial&quot;},&quot;machineRentalPrice&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;oculto&quot;,&quot;sujeto a confirmación&quot;],&quot;default&quot;:&quot;oculto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Comercial&quot;}}">
+// ── Conexión con el ERP de Casa do Chopp ──────────────────────────────────
+// ERP_TOKEN sale del ERP: Alquiler de equipos › Solicitudes › Formulario web.
+// Es público a propósito (viaja en este HTML): solo habilita enviar una solicitud y consultar
+// qué días no queda ninguna chopera libre. Vacío = modo demostración (no se envía nada).
+const ERP_URL = 'https://casadochopp.neura.com.py';
+const ERP_TOKEN = '518de9edd24d44608c4b6ac8ac0ae9b1';
+const ERP_API = ERP_URL.replace(/\/+$/, '') + '/api/publico/equipos';
+
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const CAT = [
   { id: 'o30', brand: 'Munich', line: 'Original', cap: '30 litros', price: 350000, photo: 'assets/barril-30.jpg' },
@@ -637,7 +648,8 @@ class Component extends DCLogic {
     step: 1, qty: { o30: 0, o50: 0, u30: 0 },
     date: '', time: '', address: '', duration: '',
     machine: true, name: '', phone: '', notes: '',
-    code: null, faq: null, error: '', seq: 125, calOffset: 0, calDir: 0
+    code: null, faq: null, error: '', seq: 125, calOffset: 0, calDir: 0,
+    full: [], sending: false, okMsg: ''
   };
 
   componentDidMount() {
@@ -651,6 +663,18 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onResize);
     this.setState({ w: window.innerWidth, h: window.innerHeight });
+    this.cargarDiasLlenos();
+  }
+  // Los días en los que el ERP no tiene ninguna chopera libre: se apagan en el calendario.
+  // Si falla (ERP caído, sin token), no se marca nada y el formulario sigue abierto.
+  cargarDiasLlenos() {
+    if (!ERP_TOKEN) return;
+    const hoy = new Date();
+    const hasta = new Date(hoy.getFullYear(), hoy.getMonth() + 6, 0);
+    fetch(ERP_API + '?token=' + encodeURIComponent(ERP_TOKEN) + '&desde=' + this.iso(hoy) + '&hasta=' + this.iso(hasta))
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && j.ok && Array.isArray(j.data.dias)) this.setState({ full: j.data.dias }); })
+      .catch(() => {});
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
@@ -684,14 +708,17 @@ class Component extends DCLogic {
       const d = new Date(base.getFullYear(), base.getMonth(), n);
       const isoStr = this.iso(d);
       const past = d < today;
+      const full = !past && this.state.full.indexOf(isoStr) >= 0;
+      const off = past || full;
       const sel = this.state.date === isoStr;
       cells.push({
-        blank: false, day: true, label: String(n), past, sel,
-        bg: sel ? '#F6BC35' : past ? 'rgba(36,36,36,.05)' : '#FFF9EF',
-        border: sel ? '#242424' : 'rgba(74,43,27,.2)',
-        ink: past ? 'rgba(36,36,36,.3)' : '#242424',
-        cursor: past ? 'not-allowed' : 'pointer',
-        pick: () => { if (!past) this.setState({ date: isoStr, error: '' }); }
+        blank: false, day: true, label: String(n), past, full, off, sel,
+        bg: sel ? '#F6BC35' : past ? 'rgba(36,36,36,.05)' : full ? 'rgba(182,90,25,.09)' : '#FFF9EF',
+        border: sel ? '#242424' : full ? 'rgba(182,90,25,.3)' : 'rgba(74,43,27,.2)',
+        ink: past ? 'rgba(36,36,36,.3)' : full ? 'rgba(143,79,18,.55)' : '#242424',
+        cursor: off ? 'not-allowed' : 'pointer',
+        title: full ? 'Sin choperas disponibles ese día' : '',
+        pick: () => { if (!off) this.setState({ date: isoStr, error: '' }); }
       });
     }
     return cells;
@@ -708,9 +735,43 @@ class Component extends DCLogic {
   prev = () => { if (this.state.step > 1) this.setState({ step: this.state.step - 1, error: '' }); };
   submit = () => {
     const s = this.state;
-    this.setState({ code: 'CDC-' + String(s.seq).padStart(6, '0'), step: 6, seq: s.seq + 1, error: '' });
+    if (s.sending) return;
+    // Sin token configurado: demostración, no se manda nada (la pantalla final lo aclara).
+    if (!ERP_TOKEN) {
+      this.setState({ code: 'CDC-' + String(s.seq).padStart(6, '0'), step: 6, seq: s.seq + 1, error: '' });
+      return;
+    }
+    this.setState({ sending: true, error: '' });
+    fetch(ERP_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        token: ERP_TOKEN,
+        nombre: s.name,
+        telefono: s.phone,
+        direccion: s.address || null,
+        referencia: null,
+        fecha_evento: s.date || null,
+        hora: s.time || null,
+        duracion: s.duration || null,
+        quiere_maquina: !!s.machine,
+        items: CAT.filter(p => s.qty[p.id] > 0)
+                  .map(p => ({ etiqueta: p.brand + ' ' + p.line + ' ' + p.cap, cantidad: s.qty[p.id] })),
+        notas: s.notes || null
+      })
+    })
+      .then(r => r.json().then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (!ok || !j.ok) throw new Error((j && j.error && j.error.message) || 'No pudimos enviar tu solicitud');
+        this.setState({ code: j.data.codigo, okMsg: j.data.mensaje || '', step: 6, sending: false, error: '' });
+        this.cargarDiasLlenos();
+      })
+      .catch(e => this.setState({
+        sending: false,
+        error: (e && e.message ? e.message : 'No pudimos enviar tu solicitud') + '. Escribinos por WhatsApp y lo resolvemos.'
+      }));
   };
-  restart = () => this.setState({ step: 1, qty: { o30: 0, o50: 0, u30: 0 }, date: '', time: '', address: '', duration: '', name: '', phone: '', notes: '', code: null, error: '' });
+  restart = () => this.setState({ step: 1, qty: { o30: 0, o50: 0, u30: 0 }, date: '', time: '', address: '', duration: '', name: '', phone: '', notes: '', code: null, error: '', okMsg: '' });
 
   waNumber() { return (this.props.whatsapp || '0981 000 666').replace(/\D/g, '').replace(/^0/, '595'); }
   waText() {
@@ -727,7 +788,8 @@ class Component extends DCLogic {
     const twoUp = desktop || tablet;
     const heroOverlay = desktop || s.h < 700;
     const showPrices = P.showPrices !== false;
-    const demoMode = P.demoMode !== false;
+    // Demostración = todavía no está cargado el token del ERP: lo que se envía no llega a ningún lado.
+    const demoMode = !ERP_TOKEN;
     const stepLabels = ['Chopp', 'Fecha', 'Chopera', 'Datos', 'Resumen', 'Listo'];
     const machinePriceNote = P.machineRentalPrice === 'sujeto a confirmación'
       ? 'Precio del alquiler sujeto a confirmación.'
@@ -789,7 +851,9 @@ class Component extends DCLogic {
       })),
       at1: s.step === 1, at2: s.step === 2, at3: s.step === 3, at4: s.step === 4, at5: s.step === 5, at6: s.step === 6,
       showNav: s.step < 6, noPrev: s.step === 1, prevOpacity: s.step === 1 ? 0.4 : 1,
-      nextLabel: s.step === 5 ? 'Enviar solicitud' : 'Continuar',
+      nextLabel: s.sending ? 'Enviando…' : s.step === 5 ? 'Enviar solicitud' : 'Continuar',
+      sending: s.sending, hayLlenos: s.full.length > 0,
+      okMsg: s.okMsg || 'Nuestro equipo verificará la disponibilidad y se comunicará contigo para confirmar los detalles.',
       next: this.next, prev: this.prev, restart: this.restart,
       error: s.error, hasError: !!s.error,
       date: s.date, time: s.time, address: s.address, duration: s.duration,

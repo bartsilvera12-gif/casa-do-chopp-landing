@@ -5,9 +5,29 @@ Landing page estática de Casa do Chopp (Ciudad del Este, PY).
 ## Contenido
 
 - `index.html` — landing principal
-- `panel.html` — panel interno
 - `support.js` — runtime del documento (no editar a mano)
 - `assets/` — imágenes y video
+
+## Conexión con el ERP
+
+El formulario de reserva manda la solicitud al ERP de Casa do Chopp
+(`casadochopp.neura.com.py`), donde cae en **Alquiler de equipos › Solicitudes**. Una solicitud no
+reserva ninguna chopera: el operador verifica la disponibilidad, le asigna la máquina y recién ahí
+se vuelve reserva. El calendario además apaga los días en los que no queda ninguna chopera libre.
+
+Para que funcione hay que cargar el token en `index.html`:
+
+```js
+const ERP_URL = 'https://casadochopp.neura.com.py';
+const ERP_TOKEN = '';   // ← ERP › Alquiler de equipos › Solicitudes › Formulario web
+```
+
+Con `ERP_TOKEN` vacío el sitio queda en modo demostración: el formulario muestra un código pero no
+envía nada, y lo dice en pantalla. El token es público (viaja en este HTML): solo habilita enviar
+una solicitud y consultar qué días están llenos. Se puede regenerar o apagar desde el ERP.
+
+El panel interno de demostración se retiró: las solicitudes y la agenda de entregas se ven en el
+ERP, que ya tiene esas pantallas con usuarios y permisos de verdad.
 
 ## Deploy en Vercel
 
