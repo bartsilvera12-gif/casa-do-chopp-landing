@@ -106,7 +106,7 @@ nav span,header button{white-space:nowrap}
     </div>
     <h1 style="margin:16px 0 0;font:700 clamp(44px,13vw,70px)/0.88 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#FFF9EF;animation:fadeUp .9s cubic-bezier(.2,.7,.3,1) .2s both">El chopp se<span style="color:#F6BC35"> comparte.</span></h1>
     <p style="margin:12px 0 0;font:400 italic 20px/1.3 'DM Serif Display',Georgia,serif;color:rgba(247,240,227,.88);animation:fadeUp .9s ease .34s both">Nosotros llevamos la chopera.</p>
-    <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;animation:fadeUp .9s ease .46s both">
+    <div style="margin-top:20px;display:flex;flex-direction:{{ heroBtnDir }};gap:10px;animation:fadeUp .9s ease .46s both">
       <button onClick="{{ goReservar }}" style="border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:20px;cursor:pointer">Reservá para tu evento</button>
       <button onClick="{{ goChopp }}" style="background:transparent;color:#F7F0E3;border:1px solid rgba(247,240,227,.4);font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:19px;cursor:pointer">Ver nuestros barriles</button>
     </div>
@@ -154,7 +154,7 @@ nav span,header button{white-space:nowrap}
     </sc-if>
 
     <sc-if value="{{ isMobile }}">
-      <div data-rev style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:132px;gap:7px">
+      <div data-rev style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:{{ galRow }};gap:7px">
         <div style="grid-column:span 2;grid-row:span 2;position:relative;overflow:hidden;background:#241c16">
           <div style="position:absolute;inset:0;background-image:url(assets/hero-mobile.jpg);background-size:cover;background-position:50% 45%"></div>
         </div>
@@ -282,10 +282,10 @@ nav span,header button{white-space:nowrap}
     </sc-if>
 
     <sc-if value="{{ isMobile }}">
-      <div style="margin-top:28px;position:relative;height:230px;overflow:hidden;background:#241c16">
+      <div style="margin-top:28px;position:relative;height:{{ stepsImgH }};overflow:hidden;background:#241c16">
         <div style="position:absolute;inset:0;background-image:url(assets/barril-30.jpg);background-size:cover;background-position:50% 50%"></div>
       </div>
-      <div data-rev style="margin-top:22px;display:flex;flex-direction:column">
+      <div data-rev style="margin-top:22px;display:grid;grid-template-columns:{{ stepsCols }};gap:0 clamp(20px,3vw,36px)">
         <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
           <div style="display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(74,43,27,.24)">
             <span style="flex:0 0 auto;width:7px;height:7px;margin-top:6px;background:#B87525;transform:rotate(45deg);display:block"></span>
@@ -716,6 +716,8 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, P = this.props;
     const desktop = s.w >= 1060;
+    const tablet = s.w >= 700 && s.w < 1060;
+    const twoUp = desktop || tablet;
     const heroOverlay = desktop || s.h < 700;
     const showPrices = P.showPrices !== false;
     const demoMode = P.demoMode !== false;
@@ -734,10 +736,14 @@ class Component extends DCLogic {
       headerBorder: s.scrolled ? 'rgba(247,240,227,.14)' : 'rgba(247,240,227,0)',
       pagePadBottom: desktop ? '0px' : '73px',
       footerPadBottom: 'clamp(28px,3vw,40px)',
-      macCols: desktop ? '1.15fr 1fr' : '1fr',
+      macCols: desktop ? '1.15fr 1fr' : tablet ? '1fr 1fr' : '1fr',
       macPhotoOrder: 1, macTextOrder: 2,
-      macMainH: desktop ? '480px' : '280px',
-      calCols: desktop ? '1.05fr 1fr' : '1fr',
+      macMainH: desktop ? '480px' : tablet ? '360px' : '280px',
+      calCols: desktop ? '1.05fr 1fr' : tablet ? '1fr 1fr' : '1fr',
+      galRow: tablet ? '200px' : '132px',
+      heroBtnDir: tablet ? 'row' : 'column',
+      stepsImgH: tablet ? '320px' : '230px',
+      stepsCols: tablet ? '1fr 1fr' : '1fr',
       setHeroVideo: el => {
         if (!el || el._wired) return;
         el._wired = true; el.muted = true; el.defaultMuted = true; el.loop = true; el.volume = 0;
@@ -759,10 +765,10 @@ class Component extends DCLogic {
       ],
       catalog: CAT.map((p, i) => ({
         ...p, priceFmt: this.fmt(p.price), qty: s.qty[p.id],
-        cols: desktop ? (i % 2 === 0 ? '1.15fr 1fr' : '1fr 1.15fr') : '1fr',
-        photoOrder: desktop && i % 2 === 1 ? 2 : 1,
-        textOrder: desktop && i % 2 === 1 ? 1 : 2,
-        photoH: desktop ? '400px' : '260px',
+        cols: twoUp ? (i % 2 === 0 ? '1.15fr 1fr' : '1fr 1.15fr') : '1fr',
+        photoOrder: twoUp && i % 2 === 1 ? 2 : 1,
+        textOrder: twoUp && i % 2 === 1 ? 1 : 2,
+        photoH: desktop ? '400px' : tablet ? '330px' : '260px',
         rowBorder: s.qty[p.id] > 0 ? '#F6BC35' : 'rgba(74,43,27,.18)',
         inc: () => this.setState({ qty: { ...s.qty, [p.id]: s.qty[p.id] + 1 }, error: '' }),
         dec: () => this.setState({ qty: { ...s.qty, [p.id]: Math.max(0, s.qty[p.id] - 1) } }),
