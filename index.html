@@ -206,7 +206,7 @@ nav span,header button{white-space:nowrap}
             <div style="position:absolute;left:0;top:0;background:#F6BC35;color:#242424;font:700 10px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 13px">{{ p.cap }}</div>
           </div>
           <div style="order:{{ p.textOrder }}">
-            <span style="font:500 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#4A2B1B;text-transform:uppercase">{{ p.brand }}</span>
+            <div role="img" aria-label="{{ p.brand }}" style="width:clamp(130px,13vw,172px);height:clamp(46px,4.6vw,58px);background-image:url({{ p.logo }});background-size:contain;background-position:left center;background-repeat:no-repeat"></div>
             <h3 style="margin:12px 0 0;font:700 clamp(32px,4vw,56px)/0.92 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.005em;color:#242424">{{ p.line }}</h3>
             <p style="margin:10px 0 0;font:400 italic clamp(16px,1.6vw,20px)/1.4 'DM Serif Display',Georgia,serif;color:rgba(36,36,36,.76)">Barril de {{ p.cap }}</p>
             <sc-if value="{{ showPrices }}" hint-placeholder-val="{{ true }}">
@@ -227,9 +227,8 @@ nav span,header button{white-space:nowrap}
 <section id="choperas" style="background:#241812;padding:clamp(52px,7vw,100px) clamp(20px,4vw,44px)">
   <div style="max-width:1300px;margin:0 auto;display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:{{ macCols }};align-items:center">
     <div data-rev style="order:{{ macPhotoOrder }};position:relative;height:{{ macMainH }};overflow:hidden;background:#17120c">
-      <div style="position:absolute;inset:0;background-image:url(assets/dispensador.jpg);background-size:cover;background-position:50% 50%;transition:transform .9s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.035)"></div>
-      <div style="position:absolute;left:0;bottom:0;background:#F6BC35;color:#242424;font:700 10px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:11px 14px">Equipo en servicio</div>
-      <div style="position:absolute;right:12px;top:12px;font:500 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:rgba(247,240,227,.68);text-transform:uppercase">Imagen de referencia</div>
+      <div style="position:absolute;inset:0;background-image:url(assets/chopera-2-canillas.jpg);background-size:cover;background-position:50% 42%;transition:transform .9s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.035)"></div>
+      <div style="position:absolute;left:0;bottom:0;background:#F6BC35;color:#242424;font:700 10px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:11px 14px">Equipo propio</div>
     </div>
     <div data-rev-2 style="order:{{ macTextOrder }}">
       <span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.26em;color:#F6BC35;text-transform:uppercase">Alquiler de equipos</span>
@@ -244,7 +243,64 @@ nav span,header button{white-space:nowrap}
         </sc-for>
       </div>
       <button onClick="{{ goReservar }}" style="margin-top:26px;border:0;background:#F6BC35;color:#242424;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:20px 30px;cursor:pointer;transition:filter .2s ease,transform .18s ease" style-hover="filter:brightness(1.07);transform:translateY(-2px)">Consultar disponibilidad</button>
-      <div style="margin-top:20px;font:400 12.5px/1.6 Manrope,sans-serif;color:rgba(247,240,227,.7);max-width:48ch">Las fichas de cada equipo se publican desde el administrador cuando el inventario esté confirmado. {{ machineNote }}</div>
+      <div style="margin-top:20px;font:400 12.5px/1.6 Manrope,sans-serif;color:rgba(247,240,227,.7);max-width:48ch">{{ machineNote }}</div>
+    </div>
+  </div>
+
+  <div style="max-width:1300px;margin:clamp(44px,6vw,80px) auto 0">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(247,240,227,.2)">
+      <h3 style="margin:0;font:700 clamp(26px,3.2vw,40px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#FFF9EF">Nuestros equipos</h3>
+      <span style="font:500 9.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:rgba(247,240,227,.6);text-transform:uppercase">Fotos de nuestros equipos</span>
+    </div>
+
+    <div style="margin-top:clamp(18px,2.5vw,28px);display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+      <sc-for list="{{ equipos }}" as="e" hint-placeholder-count="3">
+        <article data-rev style="background:#1C1511;border:1px solid rgba(247,240,227,.14);display:flex;flex-direction:column">
+          <div style="position:relative;height:clamp(230px,26vw,300px);overflow:hidden;background:#17120c">
+            <div style="position:absolute;inset:0;background-image:url({{ e.photo }});background-size:cover;background-position:{{ e.pos }};transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.04)"></div>
+          </div>
+          <div style="padding:clamp(18px,2vw,24px);display:flex;flex-direction:column;flex:1 1 auto">
+            <h4 style="margin:0;font:700 clamp(21px,2.2vw,27px)/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#FFF9EF">{{ e.name }}</h4>
+            <p style="margin:9px 0 0;font:400 13.5px/1.6 Manrope,sans-serif;color:rgba(247,240,227,.76)">{{ e.desc }}</p>
+            <div style="margin-top:15px;display:flex;flex-direction:column;gap:7px">
+              <sc-for list="{{ e.facts }}" as="f" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:9px">
+                  <span style="width:5px;height:5px;background:#F6BC35;transform:rotate(45deg);display:block;flex:0 0 auto"></span>
+                  <span style="font:500 12px/1.5 Manrope,sans-serif;color:rgba(247,240,227,.82)">{{ f }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <button onClick="{{ e.pick }}" style="margin-top:auto;padding-top:18px;border:0;background:transparent;color:#F6BC35;font:700 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-align:left;transition:color .2s ease" style-hover="color:#FFF9EF">Consultar este equipo →</button>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:clamp(30px,4vw,52px);padding-top:clamp(22px,3vw,32px);border-top:1px solid rgba(247,240,227,.2)">
+      <h3 style="margin:0;font:700 clamp(22px,2.6vw,32px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#FFF9EF">Accesorios</h3>
+      <p style="margin:8px 0 0;max-width:52ch;font:400 13.5px/1.6 Manrope,sans-serif;color:rgba(247,240,227,.72)">Los sumás a tu solicitud junto con la chopera.</p>
+      <div style="margin-top:clamp(16px,2vw,24px);display:grid;gap:clamp(10px,1.4vw,14px);grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))">
+        <sc-for list="{{ accesorios }}" as="a" hint-placeholder-count="4">
+          <div style="border:1px solid rgba(247,240,227,.18);background:rgba(247,240,227,.04);padding:17px 18px">
+            <div style="font:700 15px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#F6BC35">{{ a.name }}</div>
+            <div style="margin-top:6px;font:400 12.5px/1.55 Manrope,sans-serif;color:rgba(247,240,227,.74)">{{ a.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#17120c;padding:clamp(40px,5vw,72px) clamp(20px,4vw,44px)">
+  <div style="max-width:1180px;margin:0 auto;display:grid;gap:clamp(22px,3vw,48px);grid-template-columns:{{ macCols }};align-items:center">
+    <div data-rev style="order:{{ macTextOrder }}">
+      <img src="assets/munich-beer-logo.png" alt="Munich Beer" style="height:62px;width:auto;object-fit:contain;display:block">
+      <h3 style="margin:20px 0 0;font:700 clamp(28px,3.6vw,48px)/0.96 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#FFF9EF;max-width:14ch">Servimos chopp Munich.</h3>
+      <p style="margin:14px 0 0;max-width:46ch;font:400 italic clamp(16px,1.6vw,20px)/1.45 'DM Serif Display',Georgia,serif;color:rgba(247,240,227,.78)">Nuestros barriles son Munich Original y Munich Ultra Premium.</p>
+      <button onClick="{{ goChopp }}" style="margin-top:24px;background:transparent;color:#F7F0E3;border:1px solid rgba(247,240,227,.4);font:700 11.5px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:18px 26px;cursor:pointer;transition:background .2s ease,border-color .2s ease" style-hover="background:rgba(247,240,227,.12);border-color:#F7F0E3">Ver los barriles</button>
+    </div>
+    <div data-rev-2 style="order:{{ macPhotoOrder }};position:relative;height:{{ macMainH }};overflow:hidden;background:#241c16">
+      <div style="position:absolute;inset:0;background-image:url(assets/munich-promo-amigos.jpg);background-size:cover;background-position:50% 35%"></div>
     </div>
   </div>
 </section>
@@ -436,6 +492,36 @@ nav span,header button{white-space:nowrap}
               </div>
             </div>
           </div>
+
+          <sc-if value="{{ wantsMachine }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:26px">
+              <h4 style="margin:0;font:700 19px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#242424">¿Cuántas canillas?</h4>
+              <div style="margin-top:12px;display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+                <sc-for list="{{ tapChoices }}" as="t" hint-placeholder-count="2">
+                  <div onClick="{{ t.pick }}" style="cursor:pointer;background:#FFF9EF;border:2px solid;border-color:{{ t.border }};padding:14px;display:flex;gap:13px;align-items:center;transition:border-color .2s ease">
+                    <div style="width:18px;height:18px;border-radius:50%;flex:0 0 auto;border:2px solid #242424;background:{{ t.dot }}"></div>
+                    <div style="width:54px;height:54px;flex:0 0 auto;overflow:hidden;background:#241c16;position:relative">
+                      <div style="position:absolute;inset:0;background-image:url({{ t.photo }});background-size:cover;background-position:50% 45%"></div>
+                    </div>
+                    <div style="font:700 14.5px/1.25 Manrope,sans-serif;color:#242424">{{ t.name }}</div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <h4 style="margin:26px 0 0;font:700 19px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#242424">Accesorios <span style="font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:rgba(36,36,36,.55);text-transform:uppercase">· opcional</span></h4>
+              <div style="margin-top:12px;display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))">
+                <sc-for list="{{ extrasPicks }}" as="a" hint-placeholder-count="4">
+                  <div onClick="{{ a.toggle }}" style="cursor:pointer;background:#FFF9EF;border:2px solid;border-color:{{ a.border }};padding:14px 15px;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s ease">
+                    <div style="width:18px;height:18px;flex:0 0 auto;margin-top:2px;border:2px solid #242424;background:{{ a.dot }}"></div>
+                    <div>
+                      <div style="font:700 14.5px/1.2 Manrope,sans-serif;color:#242424">{{ a.name }}</div>
+                      <div style="margin-top:4px;font:400 12.5px/1.5 Manrope,sans-serif;color:rgba(36,36,36,.74)">{{ a.desc }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
         </div>
       </sc-if>
 
@@ -627,6 +713,26 @@ const CAT = [
   { id: 'o50', brand: 'Munich', line: 'Original', cap: '50 litros', price: 550000, photo: 'assets/barril-50.jpg' },
   { id: 'u30', brand: 'Munich', line: 'Ultra', cap: '30 litros', price: 400000, photo: 'assets/barril-ultra.jpg' }
 ];
+CAT[0].logo = 'assets/munich-beer-logo.png';
+CAT[1].logo = 'assets/munich-beer-logo.png';
+CAT[2].logo = 'assets/munich-ultra-logo.png';
+const EQUIPOS = [
+  { id: 't1', name: 'Chopera 1 canilla', photo: 'assets/chopera-1-canilla.jpg',
+    desc: 'Para reuniones chicas y medianas. Sirve un barril por vez.',
+    pos: '50% 30%', facts: ['1 canilla', 'Display de temperatura', 'Un barril a la vez'] },
+  { id: 't2', name: 'Chopera 2 canillas', photo: 'assets/chopera-2-canillas.jpg',
+    desc: 'Para eventos con más gente, o para servir dos variedades al mismo tiempo.',
+    pos: '50% 30%', facts: ['2 canillas', 'Display de temperatura', 'Dos barriles a la vez'] },
+  { id: 'co2', name: 'Cilindro de CO₂', photo: 'assets/cilindro-co2.jpg',
+    desc: 'Presuriza el barril para que el chopp salga con la carbonatación justa. Acompaña siempre a la chopera.',
+    pos: '50% 52%', facts: ['Con válvula reguladora', 'Se entrega cargado', 'Va con la chopera'] }
+];
+const ACCESORIOS = [
+  { id: 'gotera',   name: 'Gotera',   desc: 'Bandeja recolectora bajo la canilla.' },
+  { id: 'conexion', name: 'Conexión', desc: 'Mangueras y acoples del barril al equipo.' },
+  { id: 'mantel',   name: 'Mantel',   desc: 'Mantel para vestir la mesa del servicio.' },
+  { id: 'mesa',     name: 'Mesa',     desc: 'Mesa de apoyo para montar la chopera.' }
+];
 const STEPS = [
   { title: 'Elegí tu chopp', text: 'Seleccioná el barril y la cantidad.' },
   { title: 'Indicá tu fecha', text: 'Contanos cuándo es tu evento.' },
@@ -647,7 +753,8 @@ class Component extends DCLogic {
     scrolled: false, menu: false, w: 1440, h: 900,
     step: 1, qty: { o30: 0, o50: 0, u30: 0 },
     date: '', time: '', address: '', duration: '',
-    machine: true, name: '', phone: '', notes: '',
+    machine: true, taps: 't1', extras: { gotera: false, conexion: false, mantel: false, mesa: false },
+    name: '', phone: '', notes: '',
     code: null, faq: null, error: '', seq: 125, calOffset: 0, calDir: 0,
     full: [], sending: false, okMsg: ''
   };
@@ -757,7 +864,7 @@ class Component extends DCLogic {
         quiere_maquina: !!s.machine,
         items: CAT.filter(p => s.qty[p.id] > 0)
                   .map(p => ({ etiqueta: p.brand + ' ' + p.line + ' ' + p.cap, cantidad: s.qty[p.id] })),
-        notas: s.notes || null
+        notas: this.notasConEquipo()
       })
     })
       .then(r => r.json().then(j => ({ ok: r.ok, j })))
@@ -771,14 +878,31 @@ class Component extends DCLogic {
         error: (e && e.message ? e.message : 'No pudimos enviar tu solicitud') + '. Escribinos por WhatsApp y lo resolvemos.'
       }));
   };
-  restart = () => this.setState({ step: 1, qty: { o30: 0, o50: 0, u30: 0 }, date: '', time: '', address: '', duration: '', name: '', phone: '', notes: '', code: null, error: '', okMsg: '' });
+  restart = () => this.setState({ step: 1, qty: { o30: 0, o50: 0, u30: 0 }, date: '', time: '', address: '', duration: '', machine: true, taps: 't1', extras: { gotera: false, conexion: false, mantel: false, mesa: false }, name: '', phone: '', notes: '', code: null, error: '', okMsg: '' });
+  tapsLabel() { return this.state.taps === 't2' ? 'Chopera 2 canillas' : 'Chopera 1 canilla'; }
+  tapsShort() { return this.state.taps === 't2' ? '2 canillas' : '1 canilla'; }
+  extrasList() { return ACCESORIOS.filter(a => this.state.extras[a.id]).map(a => a.name); }
+  extrasLabel() { const p = this.extrasList(); return p.length ? p.join(', ') : 'Ninguno'; }
+  // El ERP todavia no tiene campos para el tipo de chopera ni los accesorios:
+  // se mandan dentro de notas para no romper el contrato del endpoint.
+  notasConEquipo() {
+    const s = this.state;
+    const extra = [];
+    if (s.machine) extra.push('Chopera: ' + this.tapsShort());
+    const acc = this.extrasList();
+    if (acc.length) extra.push('Accesorios: ' + acc.join(', '));
+    const base = (s.notes || '').trim();
+    if (!extra.length) return base || null;
+    return (base ? base + String.fromCharCode(10) : '') + extra.join('. ') + '.';
+  }
 
   waNumber() { return (this.props.whatsapp || '0981 000 666').replace(/\D/g, '').replace(/^0/, '595'); }
   waText() {
     const s = this.state;
     if (!s.code) return 'Hola Casa do Chopp, quiero consultar por chopp para mi evento.';
     const items = CAT.filter(p => s.qty[p.id] > 0).map(p => s.qty[p.id] + 'x ' + p.brand + ' ' + p.line + ' ' + p.cap).join(', ');
-    return 'Hola Casa do Chopp. Mi solicitud ' + s.code + ': ' + items + '. Fecha: ' + (s.date ? this.prettyDate(s.date) : '-') + ' ' + (s.time || '') + '. Dirección: ' + (s.address || '-') + '. Chopera: ' + (s.machine ? 'sí' : 'no') + '.';
+    const acc = this.extrasList();
+    return 'Hola Casa do Chopp. Mi solicitud ' + s.code + ': ' + items + '. Fecha: ' + (s.date ? this.prettyDate(s.date) : '-') + ' ' + (s.time || '') + '. Dirección: ' + (s.address || '-') + '. Chopera: ' + (s.machine ? this.tapsShort() : 'no') + '.' + (acc.length ? ' Accesorios: ' + acc.join(', ') + '.' : '');
   }
 
   renderVals() {
@@ -878,6 +1002,35 @@ class Component extends DCLogic {
         border: s.time === t ? '#242424' : 'rgba(74,43,27,.22)',
         pick: () => this.setState({ time: t })
       })),
+      equipos: EQUIPOS.map(e => ({
+        ...e,
+        pick: () => {
+          if (e.id === 'co2') { this.setState({ machine: true, step: 3, error: '' }); }
+          else { this.setState({ machine: true, taps: e.id, step: 3, error: '' }); }
+          this.go('reservar');
+        }
+      })),
+      accesorios: ACCESORIOS.map(a => ({
+        ...a,
+        on: !!s.extras[a.id],
+        border: s.extras[a.id] ? '#F6BC35' : 'rgba(247,240,227,.2)',
+        dot: s.extras[a.id] ? '#F6BC35' : 'transparent',
+        toggle: () => this.setState({ extras: { ...s.extras, [a.id]: !s.extras[a.id] } })
+      })),
+      tapChoices: EQUIPOS.filter(e => e.id !== 'co2').map(e => ({
+        ...e,
+        sel: s.taps === e.id,
+        border: s.taps === e.id ? '#F6BC35' : 'rgba(74,43,27,.18)',
+        dot: s.taps === e.id ? '#F6BC35' : 'transparent',
+        pick: () => this.setState({ taps: e.id })
+      })),
+      extrasPicks: ACCESORIOS.map(a => ({
+        ...a,
+        border: s.extras[a.id] ? '#F6BC35' : 'rgba(74,43,27,.18)',
+        dot: s.extras[a.id] ? '#F6BC35' : 'transparent',
+        toggle: () => this.setState({ extras: { ...s.extras, [a.id]: !s.extras[a.id] } })
+      })),
+      wantsMachine: !!s.machine,
       wantMachineYes: () => this.setState({ machine: true }),
       wantMachineNo: () => this.setState({ machine: false }),
       machYesBorder: s.machine ? '#F6BC35' : 'rgba(74,43,27,.18)',
@@ -894,7 +1047,8 @@ class Component extends DCLogic {
         { k: 'Hora de entrega', v: s.time || 'A coordinar' },
         { k: 'Dirección', v: s.address || '—' },
         { k: 'Duración', v: s.duration || 'A coordinar' },
-        { k: 'Máquina chopera', v: s.machine ? 'Solicitada · asignación interna' : 'No requerida' },
+        { k: 'Máquina chopera', v: s.machine ? this.tapsShort() + ' · asignación interna' : 'No requerida' },
+        { k: 'Accesorios', v: this.extrasLabel() },
         { k: 'Alquiler de chopera', v: P.machineRentalPrice === 'sujeto a confirmación' ? 'Sujeto a confirmación' : 'A consultar con el equipo' },
         { k: 'Entrega', v: 'Sujeta a confirmación' }
       ],
