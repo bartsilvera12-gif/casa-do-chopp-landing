@@ -708,6 +708,9 @@ const ERP_TOKEN = '518de9edd24d44608c4b6ac8ac0ae9b1';
 const ERP_API = ERP_URL.replace(/\/+$/, '') + '/api/publico/equipos';
 
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+// Catálogo de RESPALDO. Lo real lo administra la clienta desde el ERP (Alquiler de equipos ›
+// Datos de la web) y se carga al abrir la página. Esto es lo que se muestra si el ERP no
+// contesta: mejor un catálogo viejo que una página vacía.
 const CAT = [
   { id: 'o30', brand: 'Munich', line: 'Original', cap: '30 litros', price: 350000, photo: 'assets/barril-30.jpg' },
   { id: 'o50', brand: 'Munich', line: 'Original', cap: '50 litros', price: 550000, photo: 'assets/barril-50.jpg' },
@@ -756,7 +759,7 @@ class Component extends DCLogic {
     machine: true, taps: 't1', extras: { gotera: false, conexion: false, mantel: false, mesa: false },
     name: '', phone: '', notes: '',
     code: null, faq: null, error: '', seq: 125, calOffset: 0, calDir: 0,
-    full: [], sending: false, okMsg: ''
+    full: [], sending: false, okMsg: '', contenido: null
   };
 
   componentDidMount() {
@@ -771,6 +774,40 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onResize);
     this.setState({ w: window.innerWidth, h: window.innerHeight });
     this.cargarDiasLlenos();
+    this.cargarContenido();
+  }
+
+  // El catálogo y el contacto que la clienta edita en el ERP. Si falla, queda el de respaldo.
+  cargarContenido() {
+    if (!ERP_TOKEN) return;
+    fetch(ERP_API + '?token=' + encodeURIComponent(ERP_TOKEN) + '&que=contenido')
+      .then(r => r.ok ? r.json() : null)
+      .then(j => {
+        if (!j || !j.ok || !j.data) return;
+        const d = j.data;
+        const barriles = (d.items || []).filter(i => i.tipo === 'barril');
+        if (barriles.length) {
+          // Se MUTA el array, no se reemplaza: el resto del código lo tiene capturado.
+          CAT.length = 0;
+          barriles.forEach(i => {
+            const partes = String(i.titulo || '').trim().split(/\s+/);
+            CAT.push({
+              id: i.id,
+              brand: partes[0] || i.titulo || '',
+              line: partes.slice(1).join(' ') || '',
+              cap: (i.capacidad || i.subtitulo || '').toLowerCase(),
+              price: Number(i.precio) || 0,
+              photo: i.foto || 'assets/barril-30.jpg',
+              logo: /ultra/i.test(i.titulo || '') ? 'assets/munich-ultra-logo.png' : 'assets/munich-beer-logo.png'
+            });
+          });
+          // Las cantidades elegidas son por id: con el catálogo nuevo arrancan en cero.
+          const qty = {}; CAT.forEach(p => { qty[p.id] = 0; });
+          this.setState({ qty });
+        }
+        this.setState({ contenido: d });
+      })
+      .catch(() => {});
   }
   // Los días en los que el ERP no tiene ninguna chopera libre: se apagan en el calendario.
   // Si falla (ERP caído, sin token), no se marca nada y el formulario sigue abierto.
@@ -896,7 +933,9 @@ class Component extends DCLogic {
     return (base ? base + String.fromCharCode(10) : '') + extra.join('. ') + '.';
   }
 
-  waNumber() { return (this.props.whatsapp || '0981 000 666').replace(/\D/g, '').replace(/^0/, '595'); }
+  /** El WhatsApp del ERP manda; si no hay, el de las props de la plantilla. */
+  wa() { return (this.state.contenido && this.state.contenido.contacto && this.state.contenido.contacto.whatsapp) || this.props.whatsapp || '0981 000 666'; }
+  waNumber() { return this.wa().replace(/\D/g, '').replace(/^0/, '595'); }
   waText() {
     const s = this.state;
     if (!s.code) return 'Hola Casa do Chopp, quiero consultar por chopp para mi evento.';
@@ -1054,7 +1093,7 @@ class Component extends DCLogic {
       ],
       waLink: 'https://wa.me/' + this.waNumber() + '?text=' + encodeURIComponent(this.waText()),
       waPlain: 'https://wa.me/' + this.waNumber(),
-      whatsappDisplay: P.whatsapp || '0981 000 666',
+      whatsappDisplay: this.wa(),
       faqs: FAQ.map((f, i) => ({ ...f, open: s.faq === i, sign: s.faq === i ? '–' : '+', toggle: () => this.setState({ faq: s.faq === i ? null : i }) }))
     };
   }
