@@ -220,9 +220,40 @@ nav span,header button{white-space:nowrap}
         </article>
       </sc-for>
     </div>
-    <p style="margin:20px 0 0;font:400 12.5px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.8);max-width:70ch">Precios de barril según el flyer vigente. Las fotografías son imágenes de referencia, no fotografías de producto propias. El alquiler de la máquina chopera y la entrega se confirman al responder tu solicitud.</p>
+    <p style="margin:20px 0 0;font:400 12.5px/1.6 Manrope,sans-serif;color:rgba(36,36,36,.8);max-width:70ch">{{ catalogNote }}</p>
   </div>
 </section>
+
+<!-- Las otras cosas que venden. Se carga desde el ERP y, si no hay nada, no se muestra. -->
+<sc-if value="{{ hayProductos }}" hint-placeholder-val="{{ true }}">
+<section id="productos" style="background:#FFF9EF;padding:clamp(44px,6vw,84px) clamp(20px,4vw,44px);border-top:1px solid rgba(74,43,27,.18)">
+  <div style="max-width:1180px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(74,43,27,.26)">
+      <h2 data-rev style="margin:0;font:700 clamp(26px,3.2vw,42px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#242424">También vendemos</h2>
+      <span style="font:500 9.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:rgba(36,36,36,.6);text-transform:uppercase">Consultá por WhatsApp</span>
+    </div>
+    <div style="margin-top:clamp(18px,2.5vw,28px);display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+      <sc-for list="{{ productos }}" as="x" hint-placeholder-count="3">
+        <article data-rev style="background:#F7F0E3;border:1px solid rgba(74,43,27,.2);display:flex;flex-direction:column">
+          <sc-if value="{{ x.tieneFoto }}" hint-placeholder-val="{{ true }}">
+            <div style="position:relative;height:clamp(170px,18vw,210px);overflow:hidden;background:#e7ddc9">
+              <div style="position:absolute;inset:0;background-image:url({{ x.photo }});background-size:cover;background-position:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.04)"></div>
+            </div>
+          </sc-if>
+          <div style="padding:clamp(16px,1.8vw,22px);display:flex;flex-direction:column;flex:1 1 auto">
+            <h3 style="margin:0;font:700 clamp(18px,2vw,23px)/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#242424">{{ x.name }}</h3>
+            <p style="margin:7px 0 0;font:400 13px/1.55 Manrope,sans-serif;color:rgba(36,36,36,.76)">{{ x.desc }}</p>
+            <sc-if value="{{ x.tienePrecio }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(74,43,27,.22);font:800 clamp(19px,2.2vw,26px)/1 Manrope,sans-serif;letter-spacing:-0.03em;color:#242424">{{ x.priceFmt }}</div>
+            </sc-if>
+            <a href="{{ x.waAsk }}" target="_blank" rel="noopener" style="margin-top:auto;padding-top:16px;color:#B87525;font:700 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:color .2s ease" style-hover="color:#242424">Consultar →</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</sc-if>
 
 <section id="choperas" style="background:#241812;padding:clamp(52px,7vw,100px) clamp(20px,4vw,44px)">
   <div style="max-width:1300px;margin:0 auto;display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:{{ macCols }};align-items:center">
@@ -719,17 +750,22 @@ const CAT = [
 CAT[0].logo = 'assets/munich-beer-logo.png';
 CAT[1].logo = 'assets/munich-beer-logo.png';
 CAT[2].logo = 'assets/munich-ultra-logo.png';
+// Equipos de RESPALDO, igual que CAT: lo real sale del ERP. `elegible` dice si el visitante lo
+// puede elegir como su chopera; el cilindro de CO₂ se muestra pero acompaña, no se pide aparte.
 const EQUIPOS = [
-  { id: 't1', name: 'Chopera 1 canilla', photo: 'assets/chopera-1-canilla.jpg',
+  { id: 't1', name: 'Chopera 1 canilla', photo: 'assets/chopera-1-canilla.jpg', elegible: true, short: '1 canilla',
     desc: 'Para reuniones chicas y medianas. Sirve un barril por vez.',
     pos: '50% 30%', facts: ['1 canilla', 'Display de temperatura', 'Un barril a la vez'] },
-  { id: 't2', name: 'Chopera 2 canillas', photo: 'assets/chopera-2-canillas.jpg',
+  { id: 't2', name: 'Chopera 2 canillas', photo: 'assets/chopera-2-canillas.jpg', elegible: true, short: '2 canillas',
     desc: 'Para eventos con más gente, o para servir dos variedades al mismo tiempo.',
     pos: '50% 30%', facts: ['2 canillas', 'Display de temperatura', 'Dos barriles a la vez'] },
-  { id: 'co2', name: 'Cilindro de CO₂', photo: 'assets/cilindro-co2.jpg',
+  { id: 'co2', name: 'Cilindro de CO₂', photo: 'assets/cilindro-co2.jpg', elegible: false, short: 'CO₂',
     desc: 'Presuriza el barril para que el chopp salga con la carbonatación justa. Acompaña siempre a la chopera.',
     pos: '50% 52%', facts: ['Con válvula reguladora', 'Se entrega cargado', 'Va con la chopera'] }
 ];
+// Las otras cosas que venden (vasos, hielo, snacks). Vacío a propósito: sin nada cargado en el
+// ERP la sección no se muestra, en vez de inventar un surtido que no tienen.
+const PRODUCTOS = [];
 const ACCESORIOS = [
   { id: 'gotera',   name: 'Gotera',   desc: 'Bandeja recolectora bajo la canilla.' },
   { id: 'conexion', name: 'Conexión', desc: 'Mangueras y acoples del barril al equipo.' },
@@ -805,6 +841,37 @@ class Component extends DCLogic {
           const qty = {}; CAT.forEach(p => { qty[p.id] = 0; });
           this.setState({ qty });
         }
+
+        // Las máquinas y el cilindro. Mismo criterio que con CAT: se MUTA el array.
+        const maquinas = (d.items || []).filter(i => i.tipo === 'chopera' || i.tipo === 'accesorio');
+        if (maquinas.length) {
+          EQUIPOS.length = 0;
+          maquinas.forEach(i => {
+            const facts = Array.isArray(i.caracteristicas) ? i.caracteristicas : [];
+            EQUIPOS.push({
+              id: i.id,
+              name: i.titulo || '',
+              photo: i.foto || 'assets/chopera-2-canillas.jpg',
+              desc: i.detalle || i.subtitulo || '',
+              pos: i.posicion || '50% 30%',
+              facts: facts,
+              elegible: i.tipo === 'chopera',
+              short: facts[0] || i.titulo || ''
+            });
+          });
+          // La chopera elegida se guarda por id: con los equipos nuevos hay que reapuntarla.
+          const primera = EQUIPOS.filter(e => e.elegible)[0];
+          if (primera) this.setState({ taps: primera.id });
+        }
+
+        PRODUCTOS.length = 0;
+        (d.items || []).filter(i => i.tipo === 'producto').forEach(i => {
+          PRODUCTOS.push({
+            id: i.id, name: i.titulo || '', desc: i.subtitulo || '',
+            price: Number(i.precio) || 0, photo: i.foto || ''
+          });
+        });
+
         this.setState({ contenido: d });
       })
       .catch(() => {});
@@ -915,9 +982,16 @@ class Component extends DCLogic {
         error: (e && e.message ? e.message : 'No pudimos enviar tu solicitud') + '. Escribinos por WhatsApp y lo resolvemos.'
       }));
   };
-  restart = () => this.setState({ step: 1, qty: { o30: 0, o50: 0, u30: 0 }, date: '', time: '', address: '', duration: '', machine: true, taps: 't1', extras: { gotera: false, conexion: false, mantel: false, mesa: false }, name: '', phone: '', notes: '', code: null, error: '', okMsg: '' });
-  tapsLabel() { return this.state.taps === 't2' ? 'Chopera 2 canillas' : 'Chopera 1 canilla'; }
-  tapsShort() { return this.state.taps === 't2' ? '2 canillas' : '1 canilla'; }
+  restart = () => this.setState({ step: 1, qty: this.qtyEnCero(), date: '', time: '', address: '', duration: '', machine: true, taps: (EQUIPOS.filter(e => e.elegible)[0] || {}).id || 't1', extras: { gotera: false, conexion: false, mantel: false, mesa: false }, name: '', phone: '', notes: '', code: null, error: '', okMsg: '' });
+  /** La chopera elegida, buscada en la lista que esté cargada (la del ERP o la de respaldo). */
+  /** Las cantidades en cero, con las claves del catálogo que esté cargado. */
+  qtyEnCero() { const q = {}; CAT.forEach(p => { q[p.id] = 0; }); return q; }
+  tapsEquipo() {
+    const elegibles = EQUIPOS.filter(e => e.elegible);
+    return elegibles.filter(e => e.id === this.state.taps)[0] || elegibles[0] || null;
+  }
+  tapsLabel() { const e = this.tapsEquipo(); return e ? e.name : 'Chopera'; }
+  tapsShort() { const e = this.tapsEquipo(); return e ? (e.short || e.name) : 'Chopera'; }
   extrasList() { return ACCESORIOS.filter(a => this.state.extras[a.id]).map(a => a.name); }
   extrasLabel() { const p = this.extrasList(); return p.length ? p.join(', ') : 'Ninguno'; }
   // El ERP todavia no tiene campos para el tipo de chopera ni los accesorios:
@@ -950,7 +1024,9 @@ class Component extends DCLogic {
     const tablet = s.w >= 700 && s.w < 1060;
     const twoUp = desktop || tablet;
     const heroOverlay = desktop || s.h < 700;
-    const showPrices = P.showPrices !== false;
+    // Lo que diga el ERP manda; las props del editor quedan como respaldo.
+    const web = s.contenido || {};
+    const showPrices = typeof web.mostrar_precios === 'boolean' ? web.mostrar_precios : P.showPrices !== false;
     // Demostración = todavía no está cargado el token del ERP: lo que se envía no llega a ningún lado.
     const demoMode = !ERP_TOKEN;
     const stepLabels = ['Chopp', 'Fecha', 'Chopera', 'Datos', 'Resumen', 'Listo'];
@@ -995,6 +1071,17 @@ class Component extends DCLogic {
         { k: 'Asignación', v: 'Interna, según tu horario' },
         { k: 'Disponibilidad', v: 'Se confirma por solicitud' }
       ],
+      catalogNote: web.nota_precios ||
+        'Precios de barril según el flyer vigente. Las fotografías son imágenes de referencia, no fotografías de producto propias. El alquiler de la máquina chopera y la entrega se confirman al responder tu solicitud.',
+      hayProductos: PRODUCTOS.length > 0,
+      productos: PRODUCTOS.map(x => ({
+        ...x,
+        priceFmt: x.price ? this.fmt(x.price) : '',
+        tienePrecio: showPrices && !!x.price,
+        tieneFoto: !!x.photo,
+        waAsk: 'https://wa.me/' + this.waNumber() + '?text=' +
+          encodeURIComponent('Hola Casa do Chopp. Quiero consultar por ' + x.name + '.')
+      })),
       catalog: CAT.map((p, i) => ({
         ...p, priceFmt: this.fmt(p.price), qty: s.qty[p.id],
         cols: twoUp ? (i % 2 === 0 ? '1.15fr 1fr' : '1fr 1.15fr') : '1fr',
@@ -1044,7 +1131,7 @@ class Component extends DCLogic {
       equipos: EQUIPOS.map(e => ({
         ...e,
         pick: () => {
-          if (e.id === 'co2') { this.setState({ machine: true, step: 3, error: '' }); }
+          if (!e.elegible) { this.setState({ machine: true, step: 3, error: '' }); }
           else { this.setState({ machine: true, taps: e.id, step: 3, error: '' }); }
           this.go('reservar');
         }
@@ -1056,7 +1143,7 @@ class Component extends DCLogic {
         dot: s.extras[a.id] ? '#F6BC35' : 'transparent',
         toggle: () => this.setState({ extras: { ...s.extras, [a.id]: !s.extras[a.id] } })
       })),
-      tapChoices: EQUIPOS.filter(e => e.id !== 'co2').map(e => ({
+      tapChoices: EQUIPOS.filter(e => e.elegible).map(e => ({
         ...e,
         sel: s.taps === e.id,
         border: s.taps === e.id ? '#F6BC35' : 'rgba(74,43,27,.18)',
