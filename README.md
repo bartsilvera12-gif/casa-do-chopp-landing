@@ -42,7 +42,14 @@ El interruptor está en `nginx.conf`, en el bloque marcado al principio del arch
 1. en `nginx.conf`, comentar el `location /` que hace `return 503` y el `location = /index.html`
    que lo acompaña;
 2. descomentar el `location /` con `try_files` y el `location = /index.html` con `Cache-Control`;
-3. commit, push y **redeploy en Coolify** (el push solo no alcanza si no hay deploy automático).
+3. commit y push: Coolify despliega solo.
+
+## Deploy
+
+Coolify despliega esta rama (`main`) en cada push, a través de la aplicación de GitHub
+`coolify-neura`. Antes el repo estaba cargado como "Public GitHub", que clona pero no recibe
+avisos de GitHub, así que cada publicación había que dispararla a mano desde el panel — y era
+fácil pushear un cambio y creer que ya estaba en el aire.
 
 El healthcheck del Dockerfile pega a `/healthz`, que responde `200` siempre — también en
 mantenimiento. Si apuntara a `/` recibiría el `503` y Coolify revertiría el deploy.
