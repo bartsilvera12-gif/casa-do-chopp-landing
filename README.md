@@ -29,6 +29,25 @@ una solicitud y consultar qué días están llenos. Se puede regenerar o apagar 
 El panel interno de demostración se retiró: las solicitudes y la agenda de entregas se ven en el
 ERP, que ya tiene esas pantallas con usuarios y permisos de verdad.
 
+## Modo mantenimiento
+
+**Ahora mismo el sitio está en mantenimiento**: todo responde `mantenimiento.html` con código
+`503`, que es el correcto para una caída temporal — Google no reemplaza el sitio por este aviso y
+Cloudflare no lo cachea.
+
+El interruptor está en `nginx.conf`, en el bloque marcado al principio del archivo.
+
+**Para volver a publicar el sitio:**
+
+1. en `nginx.conf`, comentar el `location /` que hace `return 503` y el `location = /index.html`
+   que lo acompaña;
+2. descomentar el `location /` con `try_files` y el `location = /index.html` con `Cache-Control`;
+3. commit, push y **redeploy en Coolify** (el push solo no alcanza si no hay deploy automático).
+
+Los `assets/` y los iconos se siguen sirviendo durante el mantenimiento, porque la página usa el
+logo. Para ver el sitio real mientras tanto, se levanta en local (ver más abajo): el modo
+mantenimiento vive en nginx, no en el HTML.
+
 ## Deploy en Vercel
 
 Es un sitio 100% estático, sin build. Al importar el repo en Vercel:

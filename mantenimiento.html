@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volvemos en breve · Casa do Chopp</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1C1511">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:#1C1511;
+    color:#F7F0E3;
+    font-family:Manrope,system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(24px,6vw,64px);
+    overflow-x:hidden;
+  }
+  /* Resplandor cálido detrás del logo, en el ámbar de la marca. */
+  body::before{
+    content:"";
+    position:fixed;
+    left:50%;
+    top:38%;
+    width:min(760px,150vw);
+    height:min(760px,150vw);
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(246,188,53,.13) 0%,rgba(246,188,53,0) 68%);
+    pointer-events:none;
+  }
+  main{position:relative;width:100%;max-width:560px;text-align:center}
+  .logo{
+    width:clamp(96px,22vw,128px);
+    height:clamp(96px,22vw,128px);
+    margin:0 auto;
+    display:block;
+    object-fit:contain;
+  }
+  .eyebrow{
+    margin-top:clamp(22px,4vw,30px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    flex-wrap:wrap;
+  }
+  .eyebrow span:first-child,
+  .eyebrow span:last-child{width:34px;height:1px;background:rgba(246,188,53,.5);display:block}
+  .eyebrow em{
+    font:500 10px/1 ui-monospace,Menlo,Consolas,monospace;
+    letter-spacing:.24em;
+    color:#F6BC35;
+    text-transform:uppercase;
+    font-style:normal;
+  }
+  h1{
+    margin:clamp(16px,3vw,22px) 0 0;
+    font:700 clamp(42px,11vw,76px)/0.9 'Barlow Condensed',Impact,sans-serif;
+    letter-spacing:.01em;
+    text-transform:uppercase;
+    color:#FFF9EF;
+  }
+  h1 b{color:#F6BC35;font-weight:inherit}
+  .lead{
+    margin:clamp(14px,2.5vw,20px) auto 0;
+    max-width:34ch;
+    font:400 italic clamp(17px,2.2vw,22px)/1.45 'DM Serif Display',Georgia,serif;
+    color:rgba(247,240,227,.82);
+  }
+  .note{
+    margin:clamp(26px,4vw,36px) auto 0;
+    max-width:40ch;
+    padding-top:clamp(20px,3vw,26px);
+    border-top:1px solid rgba(247,240,227,.16);
+    font:400 14px/1.65 Manrope,sans-serif;
+    color:rgba(247,240,227,.66);
+  }
+  footer{
+    margin-top:clamp(26px,4vw,34px);
+    font:500 9.5px/1.7 ui-monospace,Menlo,Consolas,monospace;
+    letter-spacing:.2em;
+    color:rgba(247,240,227,.4);
+    text-transform:uppercase;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    main{animation:surgir .7s cubic-bezier(.2,.7,.3,1) both}
+    @keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/icon-192.png" alt="Casa do Chopp" width="192" height="192">
+
+    <div class="eyebrow">
+      <span></span>
+      <em>Ciudad del Este · PY</em>
+      <span></span>
+    </div>
+
+    <h1>Volvemos<br><b>en breve.</b></h1>
+
+    <p class="lead">Estamos haciendo unos ajustes en el sitio.</p>
+
+    <p class="note">En un rato vas a poder volver a ver nuestros barriles y reservar tu chopera. Gracias por la paciencia.</p>
+
+    <footer>Casa do Chopp</footer>
+  </main>
+</body>
+</html>
