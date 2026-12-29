@@ -22,6 +22,8 @@ RUN rm -rf /usr/share/nginx/html/Dockerfile \
 
 EXPOSE 80
 
-# Coolify mira esto para saber si la app levantó.
+# Coolify mira esto para saber si la app levantó. Pega a /healthz y no a /, porque
+# en modo mantenimiento / responde 503 y wget sale con error: Coolify daba el
+# contenedor por enfermo y revertía el deploy. /healthz responde 200 siempre.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD wget -qO- http://127.0.0.1/ >/dev/null 2>&1 || exit 1
+  CMD wget -qO- http://127.0.0.1/healthz >/dev/null 2>&1 || exit 1

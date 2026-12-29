@@ -44,6 +44,9 @@ El interruptor está en `nginx.conf`, en el bloque marcado al principio del arch
 2. descomentar el `location /` con `try_files` y el `location = /index.html` con `Cache-Control`;
 3. commit, push y **redeploy en Coolify** (el push solo no alcanza si no hay deploy automático).
 
+El healthcheck del Dockerfile pega a `/healthz`, que responde `200` siempre — también en
+mantenimiento. Si apuntara a `/` recibiría el `503` y Coolify revertiría el deploy.
+
 Los `assets/` y los iconos se siguen sirviendo durante el mantenimiento, porque la página usa el
 logo. Para ver el sitio real mientras tanto, se levanta en local (ver más abajo): el modo
 mantenimiento vive en nginx, no en el HTML.
